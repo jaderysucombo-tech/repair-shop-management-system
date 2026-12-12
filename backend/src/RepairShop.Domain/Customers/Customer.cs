@@ -32,6 +32,9 @@ public sealed class Customer : IShopScoped
     public bool NotificationsOptIn { get; private set; } = true;
     public bool MarketingOptIn { get; private set; }
 
+    /// <summary>Code of the customer (tercero) in Effi ERP, used to create sales remissions.</summary>
+    public int? EffiClientCode { get; private set; }
+
     public DateTime CreatedAtUtc { get; private set; }
     public DateTime UpdatedAtUtc { get; private set; }
 
@@ -92,6 +95,13 @@ public sealed class Customer : IShopScoped
         UpdatedAtUtc = nowUtc;
     }
 
+    public void LinkEffiClient(int? code, DateTime nowUtc)
+    {
+        if (code is <= 0) throw new DomainException("Código de cliente de Effi inválido.");
+        EffiClientCode = code;
+        UpdatedAtUtc = nowUtc;
+    }
+
     public void SetConsents(bool notificationsOptIn, bool marketingOptIn, DateTime nowUtc)
     {
         NotificationsOptIn = notificationsOptIn;
@@ -143,7 +153,11 @@ public enum CustomerDocumentType
     Dni = 1,
     Cuit = 2,
     Cuil = 3,
-    Passport = 4
+    Passport = 4,
+    // Colombia
+    CedulaCiudadania = 5,
+    Nit = 6,
+    CedulaExtranjeria = 7
 }
 
 public enum CustomerTaxCondition

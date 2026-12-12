@@ -143,7 +143,7 @@ public sealed class OrderPaymentService
     {
         var shop = await _shops.GetByIdAsync(shopId, ct);
         var info = (await _readModel.GetInfoAsync(shopId, new[] { order.Id }, ct))[order.Id];
-        return OrderMapping.Financials(order, info, shop?.DefaultCurrency ?? "ARS");
+        return OrderMapping.Financials(order, info, shop?.DefaultCurrency ?? "COP");
     }
 
     private async Task<RepairOrder> RequireOrderAsync(Guid shopId, Guid orderId, CancellationToken ct)

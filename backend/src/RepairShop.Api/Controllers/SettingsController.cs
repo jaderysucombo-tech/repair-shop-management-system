@@ -47,16 +47,6 @@ public sealed class SettingsController : ControllerBase
     public async Task<ActionResult<ApiResponse<IntegrationsStatusResponse>>> Integrations(CancellationToken ct)
         => Ok(Envelope.Ok(await _settings.GetIntegrationsAsync(CurrentUser.GetShopId(User), ct)));
 
-    [HttpPut("integrations/mercadopago")]
-    [Authorize(Policy = Policies.AdminOnly)]
-    public async Task<ActionResult<ApiResponse<IntegrationsStatusResponse>>> MercadoPago([FromBody] UpdateMercadoPagoRequest body, CancellationToken ct)
-        => Ok(Envelope.Ok(await _settings.UpdateMercadoPagoAsync(CurrentUser.GetShopId(User), body, CurrentUser.GetActor(User), ct)));
-
-    [HttpPut("integrations/fiscal")]
-    [Authorize(Policy = Policies.AdminOnly)]
-    public async Task<ActionResult<ApiResponse<IntegrationsStatusResponse>>> Fiscal([FromBody] UpdateFiscalRequest body, CancellationToken ct)
-        => Ok(Envelope.Ok(await _settings.UpdateFiscalAsync(CurrentUser.GetShopId(User), body, CurrentUser.GetActor(User), ct)));
-
     [HttpGet("branches")]
     public async Task<ActionResult<ApiResponse<List<BranchResponse>>>> Branches(CancellationToken ct)
         => Ok(Envelope.Ok(await _settings.ListBranchesAsync(CurrentUser.GetShopId(User), CurrentUser.GetUserId(User), ct)));

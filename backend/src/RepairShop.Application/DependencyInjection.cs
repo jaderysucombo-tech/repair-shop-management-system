@@ -6,6 +6,7 @@ using RepairShop.Application.Cash;
 using RepairShop.Application.Currency;
 using RepairShop.Application.Customers;
 using RepairShop.Application.Documents;
+using RepairShop.Application.Effi;
 using RepairShop.Application.Files;
 using RepairShop.Application.Fiscal;
 using RepairShop.Application.Imports;
@@ -36,6 +37,7 @@ public static class DependencyInjection
         services.AddScoped<SubscriptionService>();
         services.AddScoped<SignupService>();
 
+        services.AddScoped<EffiService>();
         services.AddScoped<CustomerService>();
         services.AddScoped<DeviceService>();
         services.AddScoped<ImportService>();

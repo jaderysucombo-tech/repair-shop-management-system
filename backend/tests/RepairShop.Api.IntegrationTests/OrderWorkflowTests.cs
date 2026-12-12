@@ -12,7 +12,7 @@ public sealed class OrderWorkflowTests
     public OrderWorkflowTests(ApiFactory factory) => _factory = factory;
 
     [IntegrationFact]
-    public async Task Full_repair_flow_with_quote_from_portal_reservation_qa_payment_and_delivery()
+    public async Task Full_repair_flow_with_quote_from_portal_qa_payment_and_delivery()
     {
         var api = await ApiClient.LoginAsync(_factory);
         var order = await api.CreateOrderAsync();
@@ -22,14 +22,13 @@ public sealed class OrderWorkflowTests
         await (await api.Post($"/orders/{id}/status", new { status = "Diagnosing" })).DataAsync();
         (await api.Post($"/orders/{id}/status", new { status = "InProgress" })).StatusCode.Should().Be(HttpStatusCode.BadRequest);
 
-        var part = await api.CreateItemAsync(qty: 3, salePrice: 8000);
         var quote = await (await api.Post($"/orders/{id}/quotes", new
         {
             currency = "ARS",
             items = new object[]
             {
                 new { kind = "Labor", description = "Mano de obra", quantity = 1, unitPrice = 12000 },
-                new { kind = "Part", description = "Pin de carga", quantity = 1, unitPrice = 8000, inventoryItemId = part.Str("id") },
+                new { kind = "Part", description = "Pin de carga", quantity = 1, unitPrice = 8000 },
             }
         })).DataAsync();
         quote.Dec("total").Should().Be(20000);
@@ -42,19 +41,12 @@ public sealed class OrderWorkflowTests
         var portal = await (await anon.PostAsJsonAsync($"/api/v1/public/orders/{token}/quotes/{quote.Str("id")}/approve", new { note = "Dale" })).DataAsync();
         portal.GetProperty("quote").Str("status").Should().Be("Approved");
 
-        var item = await (await api.Get($"/inventory/{part.Str("id")}")).DataAsync();
-        item.GetProperty("reservedQuantity").GetInt32().Should().Be(1);
-        item.GetProperty("availableQuantity").GetInt32().Should().Be(2);
-
         await (await api.Post($"/orders/{id}/status", new { status = "InProgress" })).DataAsync();
-        var used = await (await api.Post($"/orders/{id}/parts", new { inventoryItemId = part.Str("id"), quantityUsed = 1 })).DataAsync();
-        used[0].GetProperty("chargedToCustomer").GetBoolean().Should().BeFalse("the part is already in the approved quote");
 
         (await api.Post($"/orders/{id}/status", new { status = "Ready" })).StatusCode.Should().Be(HttpStatusCode.BadRequest);
         await (await api.Put($"/orders/{id}/qa", new { powersOn = true, screenOk = true, chargingOk = true, approve = true })).DataAsync();
         await (await api.Post($"/orders/{id}/status", new { status = "Ready" })).DataAsync();
 
-        await api.EnsureCashOpenAsync();
         (await api.Post($"/orders/{id}/status", new { status = "Delivered" })).StatusCode.Should().Be(HttpStatusCode.BadRequest);
         (await api.Post($"/orders/{id}/payments", new { amount = 25000, currency = "ARS", method = "Cash" })).StatusCode.Should().Be(HttpStatusCode.BadRequest);
         await (await api.Post($"/orders/{id}/payments", new { amount = 5000, currency = "ARS", method = "Transfer", reference = "seña" })).DataAsync();

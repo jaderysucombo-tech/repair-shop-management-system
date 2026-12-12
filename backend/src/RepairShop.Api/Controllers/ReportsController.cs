@@ -52,10 +52,6 @@ public sealed class ReportsController : ControllerBase
     public async Task<ActionResult<ApiResponse<FeedbackReport>>> Feedback([FromQuery] DateTime? from, [FromQuery] DateTime? to, CancellationToken ct)
         => Ok(Envelope.Ok(await _reports.FeedbackAsync(CurrentUser.GetShopId(User), from, to, ct)));
 
-    [HttpGet("inventory")]
-    public async Task<ActionResult<ApiResponse<InventoryReport>>> Inventory(CancellationToken ct)
-        => Ok(Envelope.Ok(await _reports.InventoryAsync(CurrentUser.GetShopId(User), ct)));
-
     /// <summary>Excel export of any report (revenue, margins, repair-times, quotes, top-issues, technicians, warranty, feedback, inventory).</summary>
     [HttpGet("{report}/export")]
     public async Task<IActionResult> Export(string report, [FromQuery] DateTime? from, [FromQuery] DateTime? to, [FromQuery] string? groupBy, CancellationToken ct)

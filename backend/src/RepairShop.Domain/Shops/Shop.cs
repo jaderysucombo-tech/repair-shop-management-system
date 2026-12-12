@@ -6,7 +6,7 @@ namespace RepairShop.Domain.Shops;
 
 public sealed class Shop
 {
-    public const string DefaultTimeZone = "America/Argentina/Buenos_Aires";
+    public const string DefaultTimeZone = "America/Bogota";
 
     public Guid Id { get; private set; } = Guid.NewGuid();
 
@@ -29,9 +29,9 @@ public sealed class Shop
     public string? Email { get; private set; }
     public Guid? LogoFileId { get; private set; }
 
-    public string DefaultCurrency { get; private set; } = "ARS";
-    public string ReportingCurrency { get; private set; } = "ARS";
-    public string PhoneCountryCode { get; private set; } = "54";
+    public string DefaultCurrency { get; private set; } = "COP";
+    public string ReportingCurrency { get; private set; } = "COP";
+    public string PhoneCountryCode { get; private set; } = "57";
     public string TimeZone { get; private set; } = DefaultTimeZone;
 
     public int DefaultWarrantyDays { get; private set; } = 90;

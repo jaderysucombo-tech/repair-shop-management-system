@@ -73,7 +73,7 @@ public sealed class ShopSettingsService
         var now = _clock.UtcNow;
         var shop = await GetShopAsync(shopId, ct);
 
-        if (!IsValidTimeZone(req.TimeZone)) throw new DomainException("Zona horaria inválida (usá un id IANA, ej: America/Argentina/Buenos_Aires).");
+        if (!IsValidTimeZone(req.TimeZone)) throw new DomainException("Zona horaria inválida (usá un id IANA, ej: America/Bogota).");
         if (!Enum.IsDefined(req.DefaultNotificationChannel)) throw new DomainException("Canal de notificación inválido.");
 
         shop.Update(req.Name, req.Phone, req.AddressLine, req.City, req.Country, now);

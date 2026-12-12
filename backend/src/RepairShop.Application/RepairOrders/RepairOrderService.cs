@@ -113,7 +113,7 @@ public sealed class RepairOrderService
     {
         var shop = await _shops.GetByIdAsync(shopId, ct);
         var info = (await _readModel.GetInfoAsync(shopId, new[] { order.Id }, ct))[order.Id];
-        return OrderMapping.Financials(order, info, shop?.DefaultCurrency ?? "ARS");
+        return OrderMapping.Financials(order, info, shop?.DefaultCurrency ?? "COP");
     }
 
     public async Task<List<RepairOrderResponse>> ToResponsesAsync(Guid shopId, IReadOnlyCollection<RepairOrder> orders, CancellationToken ct)
@@ -122,7 +122,7 @@ public sealed class RepairOrderService
         var shop = await _shops.GetByIdAsync(shopId, ct);
         var info = await _readModel.GetInfoAsync(shopId, orders.Select(o => o.Id).ToList(), ct);
         var now = _clock.UtcNow;
-        return orders.Select(o => OrderMapping.ToResponse(o, info[o.Id], shop?.DefaultCurrency ?? "ARS", _links, now)).ToList();
+        return orders.Select(o => OrderMapping.ToResponse(o, info[o.Id], shop?.DefaultCurrency ?? "COP", _links, now)).ToList();
     }
 
     // ===== Commands =====

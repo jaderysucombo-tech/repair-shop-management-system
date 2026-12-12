@@ -353,6 +353,9 @@ namespace RepairShop.Infrastructure.Persistence.Migrations
                     b.Property<int>("DocumentType")
                         .HasColumnType("integer");
 
+                    b.Property<int?>("EffiClientCode")
+                        .HasColumnType("integer");
+
                     b.Property<string>("Email")
                         .HasMaxLength(180)
                         .HasColumnType("character varying(180)");
@@ -464,6 +467,168 @@ namespace RepairShop.Infrastructure.Persistence.Migrations
                     b.HasIndex("ShopId", "Imei");
 
                     b.ToTable("devices", (string)null);
+                });
+
+            modelBuilder.Entity("RepairShop.Domain.Effi.EffiRemission", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Attempts")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("EffiRemissionId")
+                        .HasMaxLength(40)
+                        .HasColumnType("character varying(40)");
+
+                    b.Property<int?>("EffiSucursal")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("IdempotencyKey")
+                        .IsRequired()
+                        .HasMaxLength(36)
+                        .HasColumnType("character varying(36)");
+
+                    b.Property<string>("LastError")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<Guid>("RepairOrderId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ShopId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal?>("Total")
+                        .HasColumnType("numeric(18,2)");
+
+                    b.Property<DateTime>("UpdatedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<uint>("xmin")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RepairOrderId")
+                        .IsUnique();
+
+                    b.HasIndex("ShopId");
+
+                    b.HasIndex("ShopId", "Status");
+
+                    b.ToTable("effi_remissions", (string)null);
+                });
+
+            modelBuilder.Entity("RepairShop.Domain.Effi.RepairOrderEffiLine", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("CreatedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<int>("EffiArticleId")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("IsLabor")
+                        .HasColumnType("boolean");
+
+                    b.Property<decimal>("Quantity")
+                        .HasColumnType("numeric(18,4)");
+
+                    b.Property<string>("Reference")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<Guid>("RepairOrderId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ShopId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("TaxIds")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<decimal>("UnitPrice")
+                        .HasColumnType("numeric(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RepairOrderId");
+
+                    b.HasIndex("ShopId");
+
+                    b.HasIndex("ShopId", "RepairOrderId");
+
+                    b.ToTable("repair_order_effi_lines", (string)null);
+                });
+
+            modelBuilder.Entity("RepairShop.Domain.Effi.ShopEffiSettings", b =>
+                {
+                    b.Property<Guid>("ShopId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int?>("ArticuloManoObra")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Bodega")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("CajaId")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("CajaSucursal")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("CentroCostos")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("Enabled")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("FormaPago")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("MedioPago")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("RemissionTrigger")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Sucursal")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("TarifaPrecio")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("UpdatedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int?>("Vendedor")
+                        .HasColumnType("integer");
+
+                    b.HasKey("ShopId");
+
+                    b.ToTable("shop_effi_settings", (string)null);
                 });
 
             modelBuilder.Entity("RepairShop.Domain.Feedback.CustomerFeedback", b =>
@@ -2272,7 +2437,7 @@ namespace RepairShop.Infrastructure.Persistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasMaxLength(3)
                         .HasColumnType("character varying(3)")
-                        .HasDefaultValue("ARS");
+                        .HasDefaultValue("COP");
 
                     b.Property<int>("DefaultNotificationChannel")
                         .HasColumnType("integer");
@@ -2318,7 +2483,7 @@ namespace RepairShop.Infrastructure.Persistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasMaxLength(4)
                         .HasColumnType("character varying(4)")
-                        .HasDefaultValue("54");
+                        .HasDefaultValue("57");
 
                     b.Property<string>("PickupHours")
                         .HasMaxLength(200)
@@ -2343,7 +2508,7 @@ namespace RepairShop.Infrastructure.Persistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasMaxLength(3)
                         .HasColumnType("character varying(3)")
-                        .HasDefaultValue("ARS");
+                        .HasDefaultValue("COP");
 
                     b.Property<bool>("RequireOpenCashSession")
                         .HasColumnType("boolean");
@@ -2366,7 +2531,7 @@ namespace RepairShop.Infrastructure.Persistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasMaxLength(64)
                         .HasColumnType("character varying(64)")
-                        .HasDefaultValue("America/Argentina/Buenos_Aires");
+                        .HasDefaultValue("America/Bogota");
 
                     b.Property<DateTime>("UpdatedAtUtc")
                         .HasColumnType("timestamp with time zone");
@@ -2687,6 +2852,45 @@ namespace RepairShop.Infrastructure.Persistence.Migrations
                         .WithMany()
                         .HasForeignKey("ShopId")
                         .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("RepairShop.Domain.Effi.EffiRemission", b =>
+                {
+                    b.HasOne("RepairShop.Domain.RepairOrders.RepairOrder", null)
+                        .WithMany()
+                        .HasForeignKey("RepairOrderId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("RepairShop.Domain.Shops.Shop", null)
+                        .WithMany()
+                        .HasForeignKey("ShopId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("RepairShop.Domain.Effi.RepairOrderEffiLine", b =>
+                {
+                    b.HasOne("RepairShop.Domain.RepairOrders.RepairOrder", null)
+                        .WithMany()
+                        .HasForeignKey("RepairOrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("RepairShop.Domain.Shops.Shop", null)
+                        .WithMany()
+                        .HasForeignKey("ShopId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("RepairShop.Domain.Effi.ShopEffiSettings", b =>
+                {
+                    b.HasOne("RepairShop.Domain.Shops.Shop", null)
+                        .WithOne()
+                        .HasForeignKey("RepairShop.Domain.Effi.ShopEffiSettings", "ShopId")
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 

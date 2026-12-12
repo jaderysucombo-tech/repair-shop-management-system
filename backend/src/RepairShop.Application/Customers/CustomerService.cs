@@ -183,7 +183,7 @@ public sealed class CustomerService
         => await _customers.GetByIdAsync(shopId, id, ct) ?? throw new NotFoundException("Cliente no encontrado.");
 
     private async Task<string> CountryCodeAsync(Guid shopId, CancellationToken ct)
-        => (await _shops.GetByIdAsync(shopId, ct))?.PhoneCountryCode ?? "54";
+        => (await _shops.GetByIdAsync(shopId, ct))?.PhoneCountryCode ?? "57";
 }
 
 /// <summary>Bulk operations used when merging duplicated customers.</summary>

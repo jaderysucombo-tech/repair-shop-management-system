@@ -68,7 +68,7 @@ public sealed class PortalAndAdminTests
     {
         var api = await ApiClient.LoginAsync(_factory);
         foreach (var path in new[] { "/dashboard/summary", "/dashboard/revenue?days=30", "/reports/revenue", "/reports/margins", "/reports/repair-times",
-                     "/reports/quotes", "/reports/top-issues", "/reports/technicians", "/reports/warranty", "/reports/feedback", "/reports/inventory" })
+                     "/reports/quotes", "/reports/top-issues", "/reports/technicians", "/reports/warranty", "/reports/feedback" })
         {
             (await api.Get(path)).StatusCode.Should().Be(HttpStatusCode.OK, path);
         }

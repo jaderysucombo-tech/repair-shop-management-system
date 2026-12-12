@@ -118,13 +118,10 @@ public sealed class CashRegisterService
     /// </summary>
     public async Task<CashRegisterSession?> GetSessionForPaymentAsync(Guid shopId, PaymentMethod method, bool forceOptional, CancellationToken ct)
     {
-        var session = await _sessions.GetOpenAsync(shopId, ct);
-        if (session is not null || forceOptional) return session;
-
-        var shop = await _shops.GetByIdAsync(shopId, ct);
-        if (shop?.RequireOpenCashSession == true)
-            throw new DomainException("Abrí la caja antes de registrar cobros.");
-        return null;
+        // The cash register is managed in Effi ERP: payments are recorded without requiring an open session here.
+        _ = method;
+        _ = forceOptional;
+        return await _sessions.GetOpenAsync(shopId, ct);
     }
 
     /// <summary>Adds a movement to the session (no save: the caller saves with its own changes).</summary>

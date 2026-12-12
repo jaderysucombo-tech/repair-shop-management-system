@@ -62,13 +62,13 @@ public sealed class AuthTests
     public async Task Role_permissions_are_enforced()
     {
         var cashier = await ApiClient.LoginAsync(_factory, "caja@local", "Caja123456");
-        (await cashier.Get("/sales/catalog")).StatusCode.Should().Be(HttpStatusCode.OK);
+        (await cashier.Get("/orders")).StatusCode.Should().Be(HttpStatusCode.OK);
         (await cashier.Get("/reports/revenue")).StatusCode.Should().Be(HttpStatusCode.Forbidden);
         (await cashier.Get("/users")).StatusCode.Should().Be(HttpStatusCode.Forbidden);
-        (await cashier.Post("/inventory", new { sku = "NOPE-1", name = "No" })).StatusCode.Should().Be(HttpStatusCode.Forbidden);
+        (await cashier.Put("/effi/settings", new { enabled = false })).StatusCode.Should().Be(HttpStatusCode.Forbidden);
 
         var tech = await ApiClient.LoginAsync(_factory, "tech@local", "Tech123456");
-        (await tech.Get("/sales/catalog")).StatusCode.Should().Be(HttpStatusCode.Forbidden);
+        (await tech.Get("/users")).StatusCode.Should().Be(HttpStatusCode.Forbidden);
         (await tech.Get("/orders")).StatusCode.Should().Be(HttpStatusCode.OK);
     }
 

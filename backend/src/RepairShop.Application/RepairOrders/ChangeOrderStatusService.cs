@@ -2,6 +2,7 @@ using Microsoft.Extensions.Logging;
 using RepairShop.Application.Abstractions;
 using RepairShop.Application.Common;
 using RepairShop.Application.Contracts;
+using RepairShop.Application.Effi;
 using RepairShop.Application.Notifications;
 using RepairShop.Domain.Notifications;
 using RepairShop.Domain.RepairOrders;
@@ -24,6 +25,7 @@ public sealed class ChangeOrderStatusService
     private readonly IUnitOfWork _uow;
     private readonly IDateTimeProvider _clock;
     private readonly ILogger<ChangeOrderStatusService> _logger;
+    private readonly EffiService? _effi;
 
     public ChangeOrderStatusService(
         IRepairOrderRepository orders,
@@ -37,8 +39,10 @@ public sealed class ChangeOrderStatusService
         IAuditLog audit,
         IUnitOfWork uow,
         IDateTimeProvider clock,
-        ILogger<ChangeOrderStatusService> logger)
+        ILogger<ChangeOrderStatusService> logger,
+        EffiService? effi = null)
     {
+        _effi = effi;
         _orders = orders;
         _history = history;
         _quotes = quotes;
@@ -120,6 +124,10 @@ public sealed class ChangeOrderStatusService
 
         // Persist the core transition first: notifications are side effects and must never block it.
         await _uow.SaveChangesAsync(ct);
+
+        // Effi sales remission when the repair is finished (never blocks the transition; failures are shown on the order).
+        if (_effi is not null)
+            await _effi.OnOrderStatusChangedAsync(shopId, order.Id, newStatus, actor, ct);
 
         string body = "";
         string? waUrl = null;

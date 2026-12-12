@@ -68,6 +68,9 @@ services:
       Notifications__Meta__TemplateName: ${META_TEMPLATE_NAME:-}
       Ai__Provider: ${AI_PROVIDER:-None}
       Ai__Anthropic__ApiKey: ${ANTHROPIC_API_KEY:-}
+      # Effi ERP: única fuente de repuestos, clientes y facturación (remisiones de venta).
+      Integrations__Effi__BaseUrl: ${EFFI_BASE_URL:-https://effi.com.co/api/}
+      Integrations__Effi__ApiKey: ${EFFI_API_KEY:-}
       # Suscripciones de los talleres: alta pública con prueba gratis y cobro mensual (ver README).
       Billing__SignupEnabled: ${SIGNUP_ENABLED:-false}
       Billing__TrialDays: ${TRIAL_DAYS:-14}

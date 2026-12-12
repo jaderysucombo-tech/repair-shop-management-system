@@ -9,6 +9,7 @@ using RepairShop.Domain.Common;
 using RepairShop.Domain.Currency;
 using RepairShop.Domain.Customers;
 using RepairShop.Domain.Devices;
+using RepairShop.Domain.Effi;
 using RepairShop.Domain.Feedback;
 using RepairShop.Domain.Files;
 using RepairShop.Domain.Fiscal;
@@ -78,7 +79,12 @@ public sealed class RepairShopDbContext : DbContext, IDataProtectionKeyContext
     public DbSet<AuditEvent> AuditEvents => Set<AuditEvent>();
     public DbSet<NotificationOutboxItem> NotificationOutbox => Set<NotificationOutboxItem>();
 
-    // Inventory
+    // Effi ERP (parts and sales remissions)
+    public DbSet<ShopEffiSettings> ShopEffiSettings => Set<ShopEffiSettings>();
+    public DbSet<RepairOrderEffiLine> RepairOrderEffiLines => Set<RepairOrderEffiLine>();
+    public DbSet<EffiRemission> EffiRemissions => Set<EffiRemission>();
+
+    // Inventory (legacy: Effi is now the source of stock)
     public DbSet<InventoryItem> InventoryItems => Set<InventoryItem>();
     public DbSet<InventoryAdjustment> InventoryAdjustments => Set<InventoryAdjustment>();
     public DbSet<RepairOrderPartUsage> RepairOrderPartUsages => Set<RepairOrderPartUsage>();

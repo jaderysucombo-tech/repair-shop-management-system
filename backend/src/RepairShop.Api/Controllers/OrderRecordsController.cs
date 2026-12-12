@@ -81,26 +81,6 @@ public sealed class OrderRecordsController : ControllerBase
     public async Task<ActionResult<ApiResponse<QaChecklistResponse>>> SaveQa(Guid orderId, [FromBody] UpdateQaChecklistRequest body, CancellationToken ct)
         => Ok(Envelope.Ok(await _records.UpsertQaAsync(CurrentUser.GetShopId(User), orderId, body, CurrentUser.GetActor(User), ct)));
 
-    // ===== Parts =====
-
-    [HttpGet("parts")]
-    public async Task<ActionResult<ApiResponse<List<RepairOrderPartUsageResponse>>>> Parts([FromServices] InventoryService inventory, Guid orderId, CancellationToken ct)
-        => Ok(Envelope.Ok(await inventory.ListByOrderAsync(CurrentUser.GetShopId(User), orderId, ct)));
-
-    /// <summary>
-    /// Consumes stock for the order. Parts reserved by the approved quote are used first (never charged twice);
-    /// extra parts are charged to the customer when a unit price is given.
-    /// </summary>
-    [HttpPost("parts")]
-    [Authorize(Policy = Policies.OrdersWork)]
-    [Idempotent]
-    public async Task<ActionResult<ApiResponse<List<RepairOrderPartUsageResponse>>>> UsePart([FromServices] InventoryService inventory, Guid orderId, [FromBody] UsePartOnOrderRequest body, CancellationToken ct)
-        => Ok(Envelope.Ok(await inventory.UseOnOrderAsync(CurrentUser.GetShopId(User), orderId, body, CurrentUser.GetActor(User), ct)));
-
-    [HttpGet("reservations")]
-    public async Task<ActionResult<ApiResponse<List<ReservationResponse>>>> Reservations([FromServices] InventoryService inventory, Guid orderId, CancellationToken ct)
-        => Ok(Envelope.Ok(await inventory.ListReservationsAsync(CurrentUser.GetShopId(User), orderId, ct)));
-
     // ===== Customer messages =====
 
     /// <summary>Renders a template for this order (preview + wa.me link) without sending it.</summary>

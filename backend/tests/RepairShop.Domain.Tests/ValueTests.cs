@@ -31,5 +31,12 @@ public class ValueTests
     [InlineData("0351 15 555 1212", "5493515551212")]
     [InlineData("+1 415 555 2671", "14155552671")]
     public void Whatsapp_digits_follow_argentine_rules(string phone, string expected)
+        => PhoneNumber.ToWhatsAppDigits(phone, "54").Should().Be(expected);
+
+    [Theory]
+    [InlineData("300 123 4567", "573001234567")]
+    [InlineData("+57 310 555 1212", "573105551212")]
+    [InlineData("3105551212", "573105551212")]
+    public void Whatsapp_digits_default_to_colombia(string phone, string expected)
         => PhoneNumber.ToWhatsAppDigits(phone).Should().Be(expected);
 }

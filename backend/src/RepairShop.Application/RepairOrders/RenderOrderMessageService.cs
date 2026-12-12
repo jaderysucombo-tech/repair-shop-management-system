@@ -123,8 +123,8 @@ public sealed class RenderOrderMessageService
         };
 
         // Money: agreed price + extras - payments.
-        var money = info is null ? null : OrderMapping.Financials(order, info, shop?.DefaultCurrency ?? "ARS");
-        var currency = money?.Currency ?? order.QuoteCurrency ?? shop?.DefaultCurrency ?? "ARS";
+        var money = info is null ? null : OrderMapping.Financials(order, info, shop?.DefaultCurrency ?? "COP");
+        var currency = money?.Currency ?? order.QuoteCurrency ?? shop?.DefaultCurrency ?? "COP";
         dict["paid_total"] = Format(money?.Paid ?? 0m);
         dict["balance_due"] = Format(Math.Max(0, money?.BalanceDue ?? 0m));
         dict["order_total"] = Format(money?.Total ?? order.QuoteAmount ?? 0m);
