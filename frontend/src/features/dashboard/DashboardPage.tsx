@@ -50,7 +50,7 @@ export function DashboardPage() {
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <Stat label="Órdenes abiertas" value={s.openOrders} onClick={() => navigate('/orders?onlyOpen=true')} />
-        <Stat label="Listas para retirar" value={s.readyOrders} hint={s.readyNotPickedUp > 0 ? `${s.readyNotPickedUp} hace más de 7 días` : undefined} tone={s.readyNotPickedUp > 0 ? 'warn' : 'good'} onClick={() => navigate('/orders?status=Ready')} />
+        <Stat label="Listas para entregar" value={s.readyOrders} hint={s.readyNotPickedUp > 0 ? `${s.readyNotPickedUp} hace más de 7 días` : undefined} tone={s.readyNotPickedUp > 0 ? 'warn' : 'good'} onClick={() => navigate('/orders?status=Ready')} />
         <Stat label="Atrasadas" value={s.overdueOrders} hint="Pasaron la fecha prometida" tone={s.overdueOrders > 0 ? 'bad' : 'default'} onClick={() => navigate('/orders?onlyOverdue=true')} />
         <Stat label="Estancadas" value={s.staleOrders} hint="Sin cambios de estado hace días" tone={s.staleOrders > 0 ? 'warn' : 'default'} onClick={() => navigate('/orders/board')} />
         <Stat label="Presupuestos sin respuesta" value={s.quotesPendingDecision} tone={s.quotesPendingDecision > 0 ? 'warn' : 'default'} onClick={() => navigate('/orders?status=Diagnosing')} />
@@ -95,7 +95,7 @@ export function DashboardPage() {
             {mine.isLoading ? (
               <Loading />
             ) : (mine.data?.items.length ?? 0) === 0 ? (
-              <EmptyState title="No tenés órdenes asignadas" />
+              <EmptyState title="No tiene órdenes asignadas" />
             ) : (
               <Table>
                 <thead>

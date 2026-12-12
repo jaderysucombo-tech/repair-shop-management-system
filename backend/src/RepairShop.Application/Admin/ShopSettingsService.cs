@@ -73,7 +73,7 @@ public sealed class ShopSettingsService
         var now = _clock.UtcNow;
         var shop = await GetShopAsync(shopId, ct);
 
-        if (!IsValidTimeZone(req.TimeZone)) throw new DomainException("Zona horaria inválida (usá un id IANA, ej: America/Bogota).");
+        if (!IsValidTimeZone(req.TimeZone)) throw new DomainException("Zona horaria inválida (use un id IANA, ej: America/Bogota).");
         if (!Enum.IsDefined(req.DefaultNotificationChannel)) throw new DomainException("Canal de notificación inválido.");
 
         shop.Update(req.Name, req.Phone, req.AddressLine, req.City, req.Country, now);
@@ -131,7 +131,7 @@ public sealed class ShopSettingsService
     public async Task<IntegrationsStatusResponse> UpdateFiscalAsync(Guid shopId, UpdateFiscalRequest req, Actor actor, CancellationToken ct)
     {
         var shop = await GetShopAsync(shopId, ct);
-        if (req.Enabled && string.IsNullOrWhiteSpace(shop.TaxId)) throw new DomainException("Cargá el CUIT de la sucursal antes de habilitar la facturación.");
+        if (req.Enabled && string.IsNullOrWhiteSpace(shop.TaxId)) throw new DomainException("Cargue el CUIT de la sucursal antes de habilitar la facturación.");
 
         string? certProtected = null, passwordProtected = null;
         if (req.CertificatePfxBase64 is not null)
@@ -227,7 +227,7 @@ public sealed class ShopSettingsService
         var current = await GetShopAsync(currentShopId, ct);
         var branch = await GetShopAsync(branchId, ct);
         if (branch.OrganizationId != current.OrganizationId) throw new ForbiddenException("La sucursal pertenece a otra organización.");
-        if (branch.Id == currentShopId && !isActive) throw new DomainException("No podés desactivar la sucursal en la que estás trabajando.");
+        if (branch.Id == currentShopId && !isActive) throw new DomainException("No puede desactivar la sucursal en la que estás trabajando.");
         if (isActive && !branch.IsActive) await _subscriptions.EnsureBranchCapacityAsync(current.OrganizationId, ct);
         branch.SetActive(isActive, _clock.UtcNow);
         await AuditAsync(currentShopId, isActive ? "branch_activated" : "branch_deactivated", actor, new { branchId }, ct);
@@ -257,7 +257,7 @@ public sealed class ShopSettingsService
             if (cert.NotAfter < DateTime.UtcNow) throw new DomainException("El certificado está vencido.");
         }
         catch (DomainException) { throw; }
-        catch (Exception) { throw new DomainException("No se pudo abrir el certificado: revisá el archivo y la contraseña."); }
+        catch (Exception) { throw new DomainException("No se pudo abrir el certificado: revise el archivo y la contraseña."); }
     }
 
     private static bool IsValidTimeZone(string tz)

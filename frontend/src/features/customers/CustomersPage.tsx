@@ -36,7 +36,7 @@ export function CustomersPage() {
     <div>
       <PageHeader
         title="Clientes"
-        subtitle="Buscá por nombre, teléfono en cualquier formato, email, documento o etiqueta."
+        subtitle="Busque por nombre, teléfono en cualquier formato, email, documento o etiqueta."
         actions={
           <>
             {can('admin') ? (
@@ -350,7 +350,7 @@ export function CustomerDetailPage() {
                       {d.brand} {d.model}
                     </strong>
                     {d.label ? <span className="ml-2 text-slate-500">{d.label}</span> : null}
-                    {d.imei ? <span className="ml-2 text-xs text-slate-400">IMEI {d.imei}</span> : null}
+                    {d.serialNumber ? <span className="ml-2 text-xs text-slate-400">Serie {d.serialNumber}</span> : null}
                   </span>
                   {can('orders.manage') ? (
                     <Button size="sm" variant="ghost" onClick={() => setDevice(d)}>
@@ -455,7 +455,7 @@ export function CustomerDetailPage() {
       <ConfirmDialog
         open={deleting}
         title="Eliminar cliente"
-        message="Solo se pueden eliminar clientes sin órdenes ni ventas. Para unificar registros duplicados usá “Fusionar”."
+        message="Solo se pueden eliminar clientes sin órdenes ni ventas. Para unificar registros duplicados use “Fusionar”."
         danger
         confirmLabel="Eliminar"
         loading={remove.isPending}

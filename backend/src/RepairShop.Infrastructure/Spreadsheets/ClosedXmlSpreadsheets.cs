@@ -72,7 +72,7 @@ public sealed class SpreadsheetReader : ISpreadsheetReader
         {
             ".xlsx" or ".xlsm" => ReadExcel(content),
             ".csv" or ".txt" => ReadCsv(content),
-            _ => throw new DomainException("Formato no soportado: usá .xlsx o .csv.")
+            _ => throw new DomainException("Formato no soportado: use .xlsx o .csv.")
         };
     }
 

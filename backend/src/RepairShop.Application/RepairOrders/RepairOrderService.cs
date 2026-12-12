@@ -208,9 +208,9 @@ public sealed class RepairOrderService
     {
         var order = await RequireAsync(shopId, id, ct);
         if ((await _payments.ListByOrderAsync(shopId, id, ct)).Count > 0)
-            throw new ConflictException("La orden tiene pagos registrados: cancelala en lugar de eliminarla.");
+            throw new ConflictException("La orden tiene pagos registrados: cancélela en lugar de eliminarla.");
         if (await _parts.CountByOrderAsync(shopId, id, ct) > 0)
-            throw new ConflictException("La orden tiene repuestos consumidos: cancelala en lugar de eliminarla.");
+            throw new ConflictException("La orden tiene repuestos consumidos: cancélela en lugar de eliminarla.");
         if (await _orders.HasWarrantyClaimsAsync(shopId, id, ct))
             throw new ConflictException("La orden tiene reingresos por garantía asociados.");
 
@@ -262,7 +262,7 @@ public sealed class RepairOrderService
         var value = (req.Value ?? "").Trim();
         if (req.Method != UnlockMethod.None)
         {
-            if (value.Length is < 1 or > 200) throw new DomainException("Ingresá el código, contraseña o patrón.");
+            if (value.Length is < 1 or > 200) throw new DomainException("Ingrese el código, contraseña o patrón.");
             if (req.Method == UnlockMethod.Pattern && !IsValidPattern(value))
                 throw new DomainException("El patrón debe ser una secuencia de puntos 1-9 sin repetir (ej: 1-5-9-6).");
         }

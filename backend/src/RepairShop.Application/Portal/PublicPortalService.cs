@@ -132,7 +132,7 @@ public sealed class PublicPortalService
     {
         var order = await RequireAsync(token, ct);
         if (order.Status != RepairOrderStatus.Delivered) throw new DomainException("La encuesta se habilita cuando el equipo fue entregado.");
-        if (await _feedback.GetByOrderAsync(order.ShopId, order.Id, ct) is not null) throw new ConflictException("¡Gracias! Ya recibimos tu opinión.");
+        if (await _feedback.GetByOrderAsync(order.ShopId, order.Id, ct) is not null) throw new ConflictException("¡Gracias! Ya recibimos su opinión.");
 
         var shop = await _shops.GetByIdAsync(order.ShopId, ct);
         await _feedback.AddAsync(new CustomerFeedback(order.ShopId, order.Id, order.CustomerId, req.Score, req.Comment, _clock.UtcNow), ct);

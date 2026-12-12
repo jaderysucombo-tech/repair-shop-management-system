@@ -20,7 +20,7 @@ test('admin: settings, invitations and templates', async ({ page }) => {
   await page.getByRole('button', { name: 'Listo' }).click()
 
   await page.goto('/settings?tab=templates')
-  await page.getByRole('button', { name: /Listo para retirar/ }).first().click()
+  await page.getByRole('button', { name: /Listo para entregar/ }).first().click()
   const editor = page.getByRole('dialog')
   await editor.getByRole('button', { name: 'customer_first_name', exact: true }).click()
   await expect(editor.getByRole('textbox', { name: 'Texto' })).toHaveValue(/\{\{customer_first_name\}\}/)

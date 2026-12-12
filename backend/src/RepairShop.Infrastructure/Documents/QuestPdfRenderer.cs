@@ -78,7 +78,7 @@ public sealed class QuestPdfRenderer : IPdfRenderer
                     if (m.PromisedAtLocal is not null) x.Item().Text($"Fecha estimada: {m.PromisedAtLocal:dd/MM/yyyy}");
                     if (m.TechnicianName is not null) x.Item().Text($"Técnico: {m.TechnicianName}");
                     foreach (var p in m.Payments) x.Item().Text($"{p.Label}: {p.Value}");
-                    x.Item().PaddingTop(4).Text("Seguí el estado de tu reparación escaneando el código QR.").FontColor(Muted).FontSize(8);
+                    x.Item().PaddingTop(4).Text("Siga el estado de su reparación escaneando el código QR.").FontColor(Muted).FontSize(8);
                 }));
                 row.ConstantItem(10);
                 row.ConstantItem(110).AlignCenter().Image(Qr(m.TrackingUrl));
@@ -146,7 +146,7 @@ public sealed class QuestPdfRenderer : IPdfRenderer
                     if (m.ValidUntilLocal is not null) x.Item().Text($"Válido hasta: {m.ValidUntilLocal:dd/MM/yyyy}");
                     if (m.WarrantyDays is not null) x.Item().Text($"Garantía: {m.WarrantyDays} días");
                     if (!string.IsNullOrWhiteSpace(m.Notes)) x.Item().PaddingTop(4).Text(m.Notes).FontColor(Muted);
-                    x.Item().PaddingTop(6).Text("Podés aprobarlo o rechazarlo desde el link de seguimiento (código QR).").FontSize(8).FontColor(Muted);
+                    x.Item().PaddingTop(6).Text("Puede aprobarlo o rechazarlo desde el link de seguimiento (código QR).").FontSize(8).FontColor(Muted);
                 });
                 row.ConstantItem(100).Image(Qr(m.TrackingUrl));
             });

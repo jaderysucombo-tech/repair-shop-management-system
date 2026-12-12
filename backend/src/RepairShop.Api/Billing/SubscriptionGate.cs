@@ -68,7 +68,7 @@ public sealed class SubscriptionGateFilter : IAsyncActionFilter
         if (!access!.HasFullAccess && !HttpMethods.IsGet(http.Request.Method) && !HttpMethods.IsHead(http.Request.Method))
         {
             throw new PaymentRequiredException(PaymentRequiredException.SubscriptionInactive,
-                "Tu cuenta está en modo consulta porque la prueba gratis o la suscripción terminó. Elegí un plan para seguir cargando datos.");
+                "Su cuenta está en modo consulta porque la prueba gratis o la suscripción terminó. Elija un plan para seguir cargando datos.");
         }
 
         await next();
@@ -78,7 +78,7 @@ public sealed class SubscriptionGateFilter : IAsyncActionFilter
     {
         if (access.Includes(module)) return;
         throw new PaymentRequiredException(PaymentRequiredException.PlanUpgradeRequired,
-            $"Tu plan {access.Plan.Name} no incluye {ModuleLabel(module)}. Pasate a un plan superior para usarlo.", module);
+            $"Su plan {access.Plan.Name} no incluye {ModuleLabel(module)}. Cámbiese a un plan superior para usarlo.", module);
     }
 
     public static string ModuleLabel(string module) => module switch

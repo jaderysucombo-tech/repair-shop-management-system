@@ -57,7 +57,7 @@ public sealed class CashMovement : IShopScoped
         if (!Enum.IsDefined(method)) throw new DomainException("Medio de pago inválido.");
         if (amount <= 0) throw new DomainException("El importe debe ser mayor a 0.");
         description = (description ?? "").Trim();
-        if (description.Length < 2) throw new DomainException("Indicá una descripción del movimiento.");
+        if (description.Length < 2) throw new DomainException("Indique una descripción del movimiento.");
         if (userId == Guid.Empty) throw new DomainException("El movimiento debe tener un usuario.");
 
         ShopId = shopId;

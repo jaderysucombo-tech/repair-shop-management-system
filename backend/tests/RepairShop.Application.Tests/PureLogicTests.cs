@@ -164,7 +164,7 @@ public class CashSummaryTests
             new(shop, session.Id, CashMovementType.Sale, PaymentMethod.Cash, 3000, "ARS", "Venta V-000001", null, "sale", Guid.NewGuid(), user, now),
             new(shop, session.Id, CashMovementType.OrderPayment, PaymentMethod.Card, 10000, "ARS", "Pago #000010", null, "repair_order", Guid.NewGuid(), user, now),
             new(shop, session.Id, CashMovementType.Expense, PaymentMethod.Cash, 1200, "ARS", "Artículos de limpieza", "insumos", null, null, user, now),
-            new(shop, session.Id, CashMovementType.OrderPayment, PaymentMethod.Cash, 50, "USD", "Seña en dólares", null, "repair_order", Guid.NewGuid(), user, now),
+            new(shop, session.Id, CashMovementType.OrderPayment, PaymentMethod.Cash, 50, "USD", "Abono en dólares", null, "repair_order", Guid.NewGuid(), user, now),
         };
 
         var lines = CashRegisterService.BuildSummary(session, movements, countedCash: 6700,

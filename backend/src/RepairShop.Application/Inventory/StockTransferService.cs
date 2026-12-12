@@ -65,7 +65,7 @@ public sealed class StockTransferService
         var to = await _shops.GetByIdAsync(req.ToShopId, ct) ?? throw new NotFoundException("Sucursal de destino no encontrada.");
         if (to.OrganizationId != from.OrganizationId) throw new ForbiddenException("Solo se puede transferir entre sucursales de la misma organización.");
         if (!to.IsActive) throw new DomainException("La sucursal de destino está inactiva.");
-        if (req.Lines is null || req.Lines.Count == 0) throw new DomainException("Agregá al menos un ítem.");
+        if (req.Lines is null || req.Lines.Count == 0) throw new DomainException("Agregue al menos un ítem.");
 
         var transfer = await _uow.InTransactionAsync(async c =>
         {

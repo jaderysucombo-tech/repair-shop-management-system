@@ -76,9 +76,9 @@ export function LoginPage() {
           </Link>
         </p>
         <p className="border-t border-slate-100 pt-4 text-center text-sm text-slate-600">
-          ¿Todavía no usás RepairShop?{' '}
+          ¿Todavía no usa RepairShop?{' '}
           <Link to="/registro" className="font-medium text-brand-700 hover:underline">
-            Probalo gratis
+            Pruébelo gratis
           </Link>
         </p>
       </form>
@@ -130,8 +130,8 @@ export function ForgotPasswordPage() {
     <AuthCard title="Recuperar acceso">
       {sent ? (
         <div className="space-y-4 text-sm text-slate-700">
-          <Alert tone="green">Si el email está registrado, te enviamos un link para restablecer la contraseña (vence en 2 horas).</Alert>
-          <p>Si no te llega, pedile a un administrador que genere un link desde Configuración → Usuarios.</p>
+          <Alert tone="green">Si el email está registrado, le enviamos un link para restablecer la contraseña (vence en 2 horas).</Alert>
+          <p>Si no le llega, pídale a un administrador que genere un link desde Configuración → Usuarios.</p>
           <Link to="/login" className="text-brand-700 hover:underline">
             Volver al inicio de sesión
           </Link>
@@ -182,7 +182,7 @@ function PasswordForm({ submitLabel, onSubmit, withName }: { submitLabel: string
   return (
     <form onSubmit={submit} className="space-y-4">
       {withName ? (
-        <Field label="Tu nombre (opcional)">
+        <Field label="Su nombre (opcional)">
           <Input value={name} onChange={(e) => setName(e.target.value)} />
         </Field>
       ) : null}
@@ -213,7 +213,7 @@ export function ResetPasswordPage() {
   return (
     <AuthCard title="Nueva contraseña" subtitle={info.data ? info.data.email : undefined}>
       {!token || info.isError ? (
-        <Alert tone="rose">El link es inválido o venció. Pedí uno nuevo desde “Olvidé mi contraseña”.</Alert>
+        <Alert tone="rose">El link es inválido o venció. Pida uno nuevo desde “Olvidé mi contraseña”.</Alert>
       ) : info.isLoading ? (
         <Loading />
       ) : (
@@ -221,7 +221,7 @@ export function ResetPasswordPage() {
           submitLabel="Guardar contraseña"
           onSubmit={async (password) => {
             await authApi.resetPassword(token, password)
-            toast.success('Contraseña actualizada. Ya podés ingresar.')
+            toast.success('Contraseña actualizada. Ya puede ingresar.')
             navigate('/login')
           }}
         />
@@ -237,7 +237,7 @@ export function AcceptInvitationPage() {
   return (
     <AuthCard title="Bienvenido/a" subtitle={info.data ? `${info.data.shopName} · ${info.data.email}` : undefined}>
       {!token || info.isError ? (
-        <Alert tone="rose">La invitación es inválida o venció. Pedile al administrador que te envíe una nueva.</Alert>
+        <Alert tone="rose">La invitación es inválida o venció. Pídale al administrador que le envíe una nueva.</Alert>
       ) : info.isLoading ? (
         <Loading />
       ) : (

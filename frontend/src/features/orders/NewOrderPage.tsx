@@ -237,7 +237,7 @@ export function NewOrderPage() {
                           {d.brand} {d.model}
                         </span>
                         {d.label ? <span className="ml-2 text-slate-500">{d.label}</span> : null}
-                        {d.imei ? <span className="ml-2 text-xs text-slate-400">IMEI {d.imei}</span> : null}
+                        {d.serialNumber ? <span className="ml-2 text-xs text-slate-400">Serie {d.serialNumber}</span> : null}
                       </span>
                       <span className="text-brand-700">Elegir →</span>
                     </button>
@@ -263,7 +263,7 @@ export function NewOrderPage() {
             }
           >
             <div className="space-y-4">
-              <Field label="Falla que reporta el cliente" required hint="Describila con sus palabras: qué pasa, desde cuándo, si tuvo golpes o humedad.">
+              <Field label="Falla que reporta el cliente" required hint="Descríbala con sus palabras: qué pasa, desde cuándo, si tuvo golpes o humedad.">
                 <Textarea rows={3} value={issue} onChange={(e) => setIssue(e.target.value)} autoFocus maxLength={500} />
               </Field>
               <div className="grid gap-3 sm:grid-cols-3">
@@ -312,7 +312,7 @@ export function NewOrderPage() {
             <div className="space-y-4">
               <Checkbox label="Enciende al ingresar" checked={powersOn} onChange={(e) => setPowersOn(e.target.checked)} />
               <fieldset>
-                <legend className="mb-2 text-sm font-medium text-slate-700">Funciona correctamente (destildá lo que falla)</legend>
+                <legend className="mb-2 text-sm font-medium text-slate-700">Funciona correctamente (desmarque lo que falla)</legend>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                   {CHECKS.map((c) => (
                     <Checkbox key={c.key} label={c.label} checked={!!checks[c.key]} onChange={(e) => setChecks((prev) => ({ ...prev, [c.key]: e.target.checked }))} />

@@ -43,7 +43,7 @@ public sealed class ProblemDetailsMiddleware : IMiddleware
             {
                 Status = status,
                 Title = title,
-                Detail = expose ? ex.Message : _env.IsDevelopment() ? ex.ToString() : "Ocurrió un error inesperado. Si persiste, informá el código de seguimiento.",
+                Detail = expose ? ex.Message : _env.IsDevelopment() ? ex.ToString() : "Ocurrió un error inesperado. Si persiste, informe el código de seguimiento.",
                 Instance = context.Request.Path,
                 Type = $"https://httpstatuses.com/{status}"
             };

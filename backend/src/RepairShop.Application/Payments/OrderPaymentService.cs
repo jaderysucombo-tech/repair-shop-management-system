@@ -10,7 +10,7 @@ using RepairShop.Domain.RepairOrders;
 namespace RepairShop.Application.Payments;
 
 /// <summary>
-/// Payments of repair orders: deposits ("señas"), partial and final payments, and refunds.
+/// Payments of repair orders: deposits ("abonos"), partial and final payments, and refunds.
 /// Validates currency and balance, links cash movements to the open cash session and touches the order
 /// row so concurrent payments can't over-charge (optimistic concurrency).
 /// </summary>
@@ -73,7 +73,7 @@ public sealed class OrderPaymentService
         var money = await FinancialsAsync(shopId, order, ct);
         var hasCurrency = money.HasAgreedPrice || money.Paid != 0 || money.ExtraCharges > 0;
         if (hasCurrency && currency != money.Currency)
-            throw new DomainException($"La orden se cobra en {money.Currency}: registrá el pago en esa moneda.");
+            throw new DomainException($"La orden se cobra en {money.Currency}: registre el pago en esa moneda.");
 
         var amount = Money.Round(req.Amount);
         if (amount <= 0) throw new DomainException("El importe debe ser mayor a 0.");
@@ -95,7 +95,7 @@ public sealed class OrderPaymentService
         await _payments.AddAsync(payment, ct);
         order.TouchFinancials(now);
         await _cash.RecordAsync(session, shopId, CashMovementType.OrderPayment, req.Method, amount, currency,
-            $"{(payment.IsDeposit ? "Seña" : "Pago")} orden {order.Code}", EntityType, order.Id, actor, ct);
+            $"{(payment.IsDeposit ? "Abono" : "Pago")} orden {order.Code}", EntityType, order.Id, actor, ct);
 
         await _audit.AddAsync(shopId, EntityType, order.Id, "payment_added", actor, new
         {

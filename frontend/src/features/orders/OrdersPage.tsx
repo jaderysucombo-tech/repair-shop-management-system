@@ -57,7 +57,7 @@ export function OrdersPage() {
     <div>
       <PageHeader
         title="Órdenes de reparación"
-        subtitle="Buscá por número (#123), cliente, teléfono, equipo, IMEI o falla."
+        subtitle="Busque por número (#123), cliente, teléfono, equipo, serie o falla."
         actions={
           <>
             <Button onClick={() => navigate('/orders/board')}>Ver tablero</Button>
@@ -136,7 +136,7 @@ export function OrdersPage() {
           </div>
         ) : orders.data!.items.length === 0 ? (
           <div className="p-4">
-            <EmptyState title="No hay órdenes con esos filtros" description="Probá con otra búsqueda o cargá una nueva orden." />
+            <EmptyState title="No hay órdenes con esos filtros" description="Pruebe con otra búsqueda o cargue una nueva orden." />
           </div>
         ) : (
           <>

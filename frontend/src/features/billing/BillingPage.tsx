@@ -31,7 +31,7 @@ export function BillingPage() {
     if (!waitingPayment) return
     if (sub.data && (sub.data.status === 'Active' && !sub.data.pendingPlan)) {
       setWaitingPayment(false)
-      toast.success('¡Listo! Tu plan está activo.')
+      toast.success('¡Listo! Su plan está activo.')
       return
     }
     const t = window.setTimeout(() => setWaitingPayment(false), 60_000)
@@ -85,15 +85,15 @@ export function BillingPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Suscripción" subtitle="Tu plan de RepairShop, los pagos y los límites de cada plan." />
+      <PageHeader title="Suscripción" subtitle="Su plan de RepairShop, los pagos y los límites de cada plan." />
 
-      {waitingPayment ? <Alert tone="blue">Estamos confirmando tu pago. Esto tarda unos segundos…</Alert> : null}
+      {waitingPayment ? <Alert tone="blue">Estamos confirmando su pago. Esto tarda unos segundos…</Alert> : null}
 
-      <Card title="Tu plan" actions={<Badge tone={SUBSCRIPTION_STATUS[s.status].tone}>{SUBSCRIPTION_STATUS[s.status].label}</Badge>}>
+      <Card title="Su plan" actions={<Badge tone={SUBSCRIPTION_STATUS[s.status].tone}>{SUBSCRIPTION_STATUS[s.status].label}</Badge>}>
         <KeyValue items={summary(s)} />
         {s.status === 'Expired' ? (
           <Alert tone="rose" className="mt-4">
-            Tu cuenta está en modo consulta: podés ver todo, pero para cargar o modificar datos tenés que elegir un plan.
+            Su cuenta está en modo consulta: puede ver todo, pero para cargar o modificar datos tiene que elegir un plan.
           </Alert>
         ) : null}
         {s.canManageAtProvider && s.status !== 'Canceled' ? (
@@ -106,11 +106,11 @@ export function BillingPage() {
       </Card>
 
       {s.provider === 'Manual' ? (
-        <Alert tone="green">Tu plan está bonificado. Si necesitás cambiarlo, escribinos.</Alert>
+        <Alert tone="green">Su plan está bonificado. Si necesita cambiarlo, escríbanos.</Alert>
       ) : (
         <>
           {!s.checkoutAvailable ? (
-            <Alert tone="amber">El cobro online todavía no está habilitado para tu país. Escribinos y activamos tu plan a mano.</Alert>
+            <Alert tone="amber">El cobro online todavía no está habilitado para su país. Escríbanos y activamos su plan a mano.</Alert>
           ) : null}
           <div className="grid gap-4 md:grid-cols-3">
             {s.plans.map((p) => (
@@ -128,7 +128,7 @@ export function BillingPage() {
           </div>
           <p className="text-xs text-slate-500">
             Todos los planes incluyen: {CORE_FEATURES.join(' · ')}.{' '}
-            {s.billingCountry === 'AR' ? 'Se cobra en pesos con Mercado Pago.' : 'Se cobra en dólares con Paddle, que suma los impuestos de tu país.'}
+            {s.billingCountry === 'AR' ? 'Se cobra en pesos con Mercado Pago.' : 'Se cobra en dólares con Paddle, que suma los impuestos de su país.'}
           </p>
         </>
       )}
@@ -158,7 +158,7 @@ function isCurrent(s: Subscription, plan: PlanId) {
 function summary(s: Subscription) {
   return [
     { label: 'Plan', value: s.status === 'Trialing' ? `Prueba gratis con todos los módulos` : s.planName },
-    { label: 'Prueba gratis', value: s.trialDaysLeft > 0 ? `Te quedan ${s.trialDaysLeft} días (hasta el ${date(s.trialEndsAtUtc)})` : null, hidden: s.status !== 'Trialing' },
+    { label: 'Prueba gratis', value: s.trialDaysLeft > 0 ? `Le quedan ${s.trialDaysLeft} días (hasta el ${date(s.trialEndsAtUtc)})` : null, hidden: s.status !== 'Trialing' },
     {
       label: s.status === 'Canceled' ? 'Activa hasta' : 'Próximo cobro',
       value: s.currentPeriodEndsAtUtc ? date(s.currentPeriodEndsAtUtc) : '—',
@@ -190,7 +190,7 @@ function PlanOption({
     <div className={cn('flex flex-col rounded-xl bg-white p-5 shadow-sm ring-1', current ? 'ring-2 ring-brand-600' : 'ring-slate-200')}>
       <div className="flex items-center justify-between">
         <p className="font-semibold text-slate-900">{plan.name}</p>
-        {current ? <Badge tone="blue">Tu plan</Badge> : null}
+        {current ? <Badge tone="blue">Su plan</Badge> : null}
       </div>
       <p className="text-xs text-slate-500">{PLAN_TAGLINE[plan.id]}</p>
       <p className="mt-3">
@@ -205,7 +205,7 @@ function PlanOption({
           </li>
         ))}
       </ul>
-      {tooSmall ? <p className="mt-3 text-xs text-amber-700">Tenés más sucursales activas de las que permite este plan.</p> : null}
+      {tooSmall ? <p className="mt-3 text-xs text-amber-700">Tiene más sucursales activas de las que permite este plan.</p> : null}
       <Button className="mt-4" variant={current ? 'default' : 'primary'} disabled={current || tooSmall || disabled} loading={loading} onClick={onChoose}>
         {current ? 'Plan actual' : changing ? 'Cambiar a este plan' : 'Elegir este plan'}
       </Button>

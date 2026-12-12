@@ -57,7 +57,8 @@ public sealed record RepairOrderResponse(
     string? DeliverySignedByName,
     string TrackingUrl,
     IReadOnlyList<string> AllowedNextStatuses,
-    int PhotosCount
+    int PhotosCount,
+    string? DeviceSerial = null
 );
 
 public sealed record RepairOrderCreateRequest(

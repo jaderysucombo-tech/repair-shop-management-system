@@ -60,7 +60,7 @@ public sealed class AuthService
 
         var shops = await GetAccessibleShopsAsync(user, ct);
         var target = shops.FirstOrDefault(s => s.IsHome) ?? shops.FirstOrDefault()
-                     ?? throw new UnauthorizedException("Tu usuario no tiene sucursales activas.");
+                     ?? throw new UnauthorizedException("Su usuario no tiene sucursales activas.");
 
         user.RegisterLogin(_clock.UtcNow);
         return await IssueAsync(user, target, shops, Guid.Empty, ip, userAgent, ct);
@@ -79,20 +79,20 @@ public sealed class AuthService
                 // A rotated token was reused: assume theft and kill the whole session family.
                 if (token.ReplacedByTokenId is not null) await RevokeFamilyAsync(token, "reuse_detected", now, ct);
                 await _uow.SaveChangesAsync(ct);
-                throw new UnauthorizedException("La sesión expiró. Volvé a iniciar sesión.");
+                throw new UnauthorizedException("La sesión expiró. Vuelva a iniciar sesión.");
             }
         }
         else if (token.ExpiresAtUtc <= now)
         {
-            throw new UnauthorizedException("La sesión expiró. Volvé a iniciar sesión.");
+            throw new UnauthorizedException("La sesión expiró. Vuelva a iniciar sesión.");
         }
 
         var user = await _users.GetByIdAsync(token.UserId, ct);
-        if (user is null || !user.IsActive) throw new UnauthorizedException("La sesión expiró. Volvé a iniciar sesión.");
+        if (user is null || !user.IsActive) throw new UnauthorizedException("La sesión expiró. Vuelva a iniciar sesión.");
 
         var shops = await GetAccessibleShopsAsync(user, ct);
         var target = shops.FirstOrDefault(s => s.ShopId == token.ShopId) ?? shops.FirstOrDefault(s => s.IsHome)
-                     ?? throw new UnauthorizedException("Tu usuario no tiene sucursales activas.");
+                     ?? throw new UnauthorizedException("Su usuario no tiene sucursales activas.");
 
         var result = await IssueAsync(user, target, shops, token.FamilyId, ip, userAgent, ct, rotate: token);
         return result;
@@ -123,7 +123,7 @@ public sealed class AuthService
 
         var shops = await GetAccessibleShopsAsync(user, ct);
         var target = shops.FirstOrDefault(s => s.ShopId == targetShopId)
-                     ?? throw new ForbiddenException("No tenés acceso a esa sucursal.");
+                     ?? throw new ForbiddenException("No tiene acceso a esa sucursal.");
 
         RefreshToken? current = null;
         if (!string.IsNullOrWhiteSpace(rawToken))
@@ -139,7 +139,7 @@ public sealed class AuthService
     {
         var user = await _users.GetByIdAsync(userId, ct) ?? throw new UnauthorizedException("Sesión inválida.");
         var shops = await GetAccessibleShopsAsync(user, ct);
-        var current = shops.FirstOrDefault(s => s.ShopId == shopId) ?? throw new ForbiddenException("No tenés acceso a esa sucursal.");
+        var current = shops.FirstOrDefault(s => s.ShopId == shopId) ?? throw new ForbiddenException("No tiene acceso a esa sucursal.");
         var shop = await _shops.GetByIdAsync(shopId, ct);
         return new MeResponse(
             ToUserResponse(user, current, shop),
@@ -177,8 +177,8 @@ public sealed class AuthService
         user.SetPendingToken(user.HasPendingInvitation ? UserTokenPurpose.Invitation : UserTokenPurpose.PasswordReset, TokenHasher.Hash(raw), now.AddHours(2), now);
 
         var link = user.HasPendingInvitation ? _links.Invitation(raw) : _links.PasswordReset(raw);
-        var body = $"Hola {user.DisplayName},\n\nRecibimos un pedido para restablecer tu contraseña de RepairShop.\n" +
-                   $"Ingresá a este link (vence en 2 horas):\n{link}\n\nSi no fuiste vos, ignorá este mensaje.";
+        var body = $"Hola {user.DisplayName},\n\nRecibimos un pedido para restablecer su contraseña de RepairShop.\n" +
+                   $"Ingrese a este link (vence en 2 horas):\n{link}\n\nSi no fuiste vos, ignore este mensaje.";
         var item = new NotificationOutboxItem(user.ShopId, NotificationChannel.Email, user.Email, "Restablecer contraseña", body,
             OutboxStatus.Pending, $"user:{user.Id}:reset:{now:yyyyMMddHHmmss}", "user", user.Id, now);
         item.SetOrigin("auth.password.reset", null);
@@ -212,8 +212,8 @@ public sealed class AuthService
         var now = _clock.UtcNow;
         var user = await FindUserByPendingTokenAsync(req.Token, ct);
         if (!user.IsPendingTokenValid(UserTokenPurpose.Invitation, TokenHasher.Hash(req.Token), now))
-            throw new DomainException("La invitación es inválida o venció. Pedile al administrador que te envíe una nueva.");
-        if (!user.IsActive) throw new DomainException("Tu usuario está desactivado.");
+            throw new DomainException("La invitación es inválida o venció. Pídale al administrador que le envíe una nueva.");
+        if (!user.IsActive) throw new DomainException("Su usuario está desactivado.");
 
         PasswordPolicy.Validate(req.Password);
         if (!string.IsNullOrWhiteSpace(req.DisplayName)) user.UpdateProfile(req.DisplayName, user.Role, now);
@@ -223,7 +223,7 @@ public sealed class AuthService
 
         var shops = await GetAccessibleShopsAsync(user, ct);
         var target = shops.FirstOrDefault(s => s.IsHome) ?? shops.FirstOrDefault()
-                     ?? throw new UnauthorizedException("Tu usuario no tiene sucursales activas.");
+                     ?? throw new UnauthorizedException("Su usuario no tiene sucursales activas.");
         return await IssueAsync(user, target, shops, Guid.Empty, ip, userAgent, ct);
     }
 
@@ -231,7 +231,7 @@ public sealed class AuthService
     public async Task<AuthResult> SignInAsync(AppUser user, string? ip, string? userAgent, CancellationToken ct)
     {
         var shops = await GetAccessibleShopsAsync(user, ct);
-        var target = shops.FirstOrDefault(s => s.IsHome) ?? throw new UnauthorizedException("Tu usuario no tiene sucursales activas.");
+        var target = shops.FirstOrDefault(s => s.IsHome) ?? throw new UnauthorizedException("Su usuario no tiene sucursales activas.");
         user.RegisterLogin(_clock.UtcNow);
         return await IssueAsync(user, target, shops, Guid.Empty, ip, userAgent, ct);
     }
@@ -259,9 +259,9 @@ public sealed class AuthService
         var now = _clock.UtcNow;
         var raw = TokenHasher.NewToken();
         user.RequestEmailVerification(TokenHasher.Hash(raw), now);
-        var body = $"Hola {user.DisplayName},\n\nConfirmá tu email para terminar de crear tu cuenta de RepairShop:\n{_links.VerifyEmail(raw)}\n\n" +
-                   "Si no creaste una cuenta, ignorá este mensaje.";
-        var item = new NotificationOutboxItem(user.ShopId, NotificationChannel.Email, user.Email, "Confirmá tu email", body,
+        var body = $"Hola {user.DisplayName},\n\nConfirme su email para terminar de crear su cuenta de RepairShop:\n{_links.VerifyEmail(raw)}\n\n" +
+                   "Si no creaste una cuenta, ignore este mensaje.";
+        var item = new NotificationOutboxItem(user.ShopId, NotificationChannel.Email, user.Email, "Confirme su email", body,
             OutboxStatus.Pending, $"user:{user.Id}:verify:{now:yyyyMMddHHmmss}", "user", user.Id, now);
         item.SetOrigin("auth.email.verify", null);
         await _outbox.AddAsync(item, ct);
@@ -321,7 +321,7 @@ public sealed class AuthService
     {
         if (string.IsNullOrWhiteSpace(rawToken)) throw new UnauthorizedException("No hay una sesión activa.");
         return await _refreshTokens.GetByHashAsync(TokenHasher.Hash(rawToken), ct)
-               ?? throw new UnauthorizedException("La sesión expiró. Volvé a iniciar sesión.");
+               ?? throw new UnauthorizedException("La sesión expiró. Vuelva a iniciar sesión.");
     }
 
     private async Task RevokeFamilyAsync(RefreshToken token, string reason, DateTime now, CancellationToken ct)

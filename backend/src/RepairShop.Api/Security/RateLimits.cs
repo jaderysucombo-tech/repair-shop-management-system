@@ -31,7 +31,7 @@ public static class RateLimits
             {
                 status = 429,
                 title = "Demasiadas solicitudes",
-                detail = "Hiciste demasiadas solicitudes seguidas. Esperá un momento y volvé a intentar."
+                detail = "Hiciste demasiadas solicitudes seguidas. Espere un momento y vuelva a intentar."
             }, ct);
         };
 

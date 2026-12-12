@@ -54,19 +54,19 @@ public sealed class SignupService
     public async Task<AuthResult> SignupAsync(SignupRequest req, string? ip, string? userAgent, CancellationToken ct)
     {
         if (!_options.SignupEnabled) throw new ForbiddenException("El alta de talleres no está habilitada.");
-        if (!req.AcceptTerms) throw new DomainException("Tenés que aceptar los Términos y la Política de privacidad.");
+        if (!req.AcceptTerms) throw new DomainException("Tiene que aceptar los Términos y la Política de privacidad.");
 
         var email = AppUser.NormalizeEmail(req.Email);
-        if (email.Length is < 5 or > 180 || !IsPlausibleEmail(email)) throw new DomainException("Ingresá un email válido.");
+        if (email.Length is < 5 or > 180 || !IsPlausibleEmail(email)) throw new DomainException("Ingrese un email válido.");
         var shopName = (req.ShopName ?? "").Trim();
-        if (shopName.Length is < 2 or > 120) throw new DomainException("Ingresá el nombre del taller (entre 2 y 120 caracteres).");
+        if (shopName.Length is < 2 or > 120) throw new DomainException("Ingrese el nombre del taller (entre 2 y 120 caracteres).");
         var ownerName = (req.OwnerName ?? "").Trim();
-        if (ownerName.Length is < 2 or > 120) throw new DomainException("Ingresá tu nombre (entre 2 y 120 caracteres).");
+        if (ownerName.Length is < 2 or > 120) throw new DomainException("Ingrese su nombre (entre 2 y 120 caracteres).");
         PasswordPolicy.Validate(req.Password);
         var country = Subscription.NormalizeCountry(req.Country);
 
         if (await _users.GetByEmailAsync(email, ct) is not null)
-            throw new ConflictException("Ya existe una cuenta con ese email. Iniciá sesión o recuperá tu contraseña.");
+            throw new ConflictException("Ya existe una cuenta con ese email. Inicie sesión o recupere su contraseña.");
 
         var now = _clock.UtcNow;
         var regional = Regional.For(country, req.TimeZone);

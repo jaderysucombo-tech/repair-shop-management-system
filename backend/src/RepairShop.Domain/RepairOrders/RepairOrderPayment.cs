@@ -22,7 +22,7 @@ public sealed class RepairOrderPayment : IShopScoped
     public PaymentMethod Method { get; private set; }
     public string? Reference { get; private set; }
 
-    // "Seña": a payment registered before the price was agreed.
+    // "Abono": a payment registered before the price was agreed.
     public bool IsDeposit { get; private set; }
 
     public Guid? CashSessionId { get; private set; }

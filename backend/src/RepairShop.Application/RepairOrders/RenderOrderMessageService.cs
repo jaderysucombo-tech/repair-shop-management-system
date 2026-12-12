@@ -196,7 +196,7 @@ public sealed class RenderOrderMessageService
     {
         var sb = new StringBuilder();
         sb.Append("Hola ").Append(tokens.GetValueOrDefault("customer_first_name", "")).Append(" 👋\n");
-        sb.Append("Tu orden ").Append(order.Code).Append(" está: ").Append(OrderLabels.Status(order.Status)).Append(".\n");
+        sb.Append("Su orden ").Append(order.Code).Append(" está: ").Append(OrderLabels.Status(order.Status)).Append(".\n");
         sb.Append("Seguimiento: ").Append(tokens.GetValueOrDefault("tracking_url", "")).Append("\n— ").Append(tokens.GetValueOrDefault("shop_name", ""));
         return sb.ToString();
     }

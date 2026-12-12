@@ -51,7 +51,7 @@ export function QuotesPanel({ order }: { order: RepairOrder }) {
       ) : null}
 
       {list.length === 0 ? (
-        <EmptyState title="Todavía no hay presupuestos" description="Armá el presupuesto con mano de obra y repuestos. El cliente puede aprobarlo desde el link de seguimiento." />
+        <EmptyState title="Todavía no hay presupuestos" description="Arme el presupuesto con mano de obra y repuestos. El cliente puede aprobarlo desde el link de seguimiento." />
       ) : (
         list.map((q) => (
           <Card

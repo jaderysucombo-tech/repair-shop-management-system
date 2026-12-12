@@ -331,6 +331,7 @@ export interface RepairOrder {
   customerPhone: string
   deviceLabel: string
   deviceImei?: string | null
+  deviceSerial?: string | null
   currency: string
   totalAmount: number
   paidAmount: number

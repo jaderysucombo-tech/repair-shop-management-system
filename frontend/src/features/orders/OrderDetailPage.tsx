@@ -129,7 +129,7 @@ export function OrderDetailPage() {
           </div>
           {o.status === 'Ready' && o.balanceDue > 0 ? (
             <p className="mt-2 text-sm text-rose-700">
-              Saldo pendiente <Money value={o.balanceDue} currency={o.currency} className="font-semibold" />: registralo en “Pagos” antes de entregar.
+              Saldo pendiente <Money value={o.balanceDue} currency={o.currency} className="font-semibold" />: regístrelo en “Pagos” antes de entregar.
             </p>
           ) : null}
         </Card>
@@ -161,7 +161,7 @@ export function OrderDetailPage() {
                 ),
               },
               { label: 'Equipo', value: o.deviceLabel },
-              { label: 'IMEI', value: o.deviceImei ?? '—' },
+              { label: 'N° de serie', value: o.deviceSerial ?? o.deviceImei ?? '—' },
               { label: 'Falla reportada', value: <span className="whitespace-pre-wrap">{o.issueDescription}</span> },
               { label: 'Categoría', value: o.issueCategory ?? '—' },
               { label: 'Notas internas', value: o.notes ?? '—', hidden: !o.notes },
@@ -294,7 +294,7 @@ export function OrderDetailPage() {
       <ConfirmDialog
         open={confirmDelete}
         title="Eliminar orden"
-        message="Solo se pueden eliminar órdenes sin pagos, repuestos ni presupuestos. Si ya hubo movimientos, cancelala."
+        message="Solo se pueden eliminar órdenes sin pagos, repuestos ni presupuestos. Si ya hubo movimientos, cancélela."
         confirmLabel="Eliminar"
         danger
         loading={remove.isPending}

@@ -266,7 +266,7 @@ public sealed class RepairOrder : IShopScoped
             throw new DomainException("Antes de marcar la orden como lista hay que completar y aprobar el control de calidad de salida.");
 
         if (newStatus == RepairOrderStatus.Delivered && ctx.BalanceDue > 0 && !ctx.AllowUnpaidDelivery)
-            throw new DomainException($"La orden tiene saldo pendiente ({ctx.BalanceDue:0.00}). Registrá el pago antes de entregar.");
+            throw new DomainException($"La orden tiene saldo pendiente ({ctx.BalanceDue:0.00}). Registre el pago antes de entregar.");
 
         if (newStatus == RepairOrderStatus.Cancelled && ctx.Reason is { Length: > 300 })
             throw new DomainException("El motivo de cancelación es demasiado largo (máx. 300).");
@@ -316,7 +316,7 @@ public sealed class RepairOrder : IShopScoped
     {
         if (fileId == Guid.Empty) throw new DomainException("Falta la firma.");
         signerName = (signerName ?? "").Trim();
-        if (signerName.Length < 2) throw new DomainException("Indicá el nombre de quien firma.");
+        if (signerName.Length < 2) throw new DomainException("Indique el nombre de quien firma.");
         if (signerName.Length > 120) throw new DomainException("El nombre de quien firma es demasiado largo.");
         return (fileId, signerName, nowUtc);
     }

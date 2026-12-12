@@ -138,7 +138,7 @@ function Result<T>({ q, children }: { q: { isLoading: boolean; isError: boolean;
       {missing.length > 0 ? (
         <Alert tone="amber" title="Faltan cotizaciones">
           No hay cotización cargada para {missing.slice(0, 5).join(', ')}
-          {missing.length > 5 ? ` y ${missing.length - 5} más` : ''}: esos montos no se suman al total convertido. Cargalas en <Link to="/invoices?tab=rates" className="underline">Facturas → Cotizaciones</Link>.
+          {missing.length > 5 ? ` y ${missing.length - 5} más` : ''}: esos montos no se suman al total convertido. Cárguelas en <Link to="/invoices?tab=rates" className="underline">Facturas → Cotizaciones</Link>.
         </Alert>
       ) : null}
       {children(q.data)}
@@ -357,7 +357,7 @@ function TechniciansView({ range }: { range: ReportRange }) {
     <Result q={q}>
       {(r) =>
         r.rows.length === 0 ? (
-          <EmptyState title="Sin órdenes asignadas en el período" description="Asigná técnicos a las órdenes para medir su productividad." />
+          <EmptyState title="Sin órdenes asignadas en el período" description="Asigne técnicos a las órdenes para medir su productividad." />
         ) : (
           <Card padded={false}>
             <Table>

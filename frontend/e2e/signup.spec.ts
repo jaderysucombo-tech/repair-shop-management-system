@@ -4,13 +4,13 @@ import { expect, test } from '@playwright/test'
 // In development the subscription is activated by the simulated provider (no real charge).
 test('a new shop signs up, gets the trial and picks a plan', async ({ page }) => {
   await page.goto('/precios')
-  await expect(page.getByRole('heading', { name: 'El sistema para tu servicio técnico' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'El sistema para su servicio técnico' })).toBeVisible()
   await expect(page.getByText('Estándar').first()).toBeVisible()
   await page.screenshot({ path: 'test-results/precios.png', fullPage: true })
 
   await page.getByRole('link', { name: 'Probar gratis' }).click()
   await page.getByLabel('Nombre del taller').fill('Taller E2E')
-  await page.getByLabel('Tu nombre').fill('Dueño E2E')
+  await page.getByLabel('Su nombre').fill('Dueño E2E')
   await page.getByLabel('Email').fill(`dueno${Date.now()}@example.com`)
   await page.getByLabel('Contraseña').fill('Clave12345')
   await page.getByLabel('País').selectOption('AR')
@@ -18,8 +18,8 @@ test('a new shop signs up, gets the trial and picks a plan', async ({ page }) =>
   await page.screenshot({ path: 'test-results/registro.png', fullPage: true })
   await page.getByRole('button', { name: 'Crear mi cuenta' }).click()
 
-  await expect(page.getByText(/Prueba gratis: te quedan 14 días/)).toBeVisible()
-  await expect(page.getByText(/Confirmá tu email/)).toBeVisible()
+  await expect(page.getByText(/Prueba gratis: le quedan 14 días/)).toBeVisible()
+  await expect(page.getByText(/Confirme su email/)).toBeVisible()
   await page.screenshot({ path: 'test-results/inicio-prueba.png', fullPage: true })
 
   await page.getByRole('link', { name: 'Suscripción' }).first().click()
@@ -29,5 +29,5 @@ test('a new shop signs up, gets the trial and picks a plan', async ({ page }) =>
   await page.getByRole('button', { name: 'Elegir este plan' }).nth(1).click()
   await expect(page.getByText('Plan actualizado.')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Plan actual' })).toBeVisible()
-  await expect(page.getByText(/Prueba gratis: te quedan/)).toHaveCount(0)
+  await expect(page.getByText(/Prueba gratis: le quedan/)).toHaveCount(0)
 })

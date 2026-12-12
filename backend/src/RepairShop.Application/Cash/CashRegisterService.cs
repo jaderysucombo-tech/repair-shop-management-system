@@ -103,7 +103,7 @@ public sealed class CashRegisterService
         if (req.Type is CashMovementType.Sale or CashMovementType.OrderPayment or CashMovementType.Refund)
             throw new DomainException("Ese tipo de movimiento se registra automáticamente desde ventas y pagos.");
 
-        var session = await _sessions.GetOpenAsync(shopId, ct) ?? throw new DomainException("Abrí la caja antes de registrar movimientos.");
+        var session = await _sessions.GetOpenAsync(shopId, ct) ?? throw new DomainException("Abra la caja antes de registrar movimientos.");
         var movement = new CashMovement(shopId, session.Id, req.Type, req.Method, req.Amount,
             string.IsNullOrWhiteSpace(req.Currency) ? session.Currency : req.Currency, req.Description, req.Category, null, null, actor.UserId, _clock.UtcNow);
         await _movements.AddAsync(movement, ct);

@@ -89,7 +89,7 @@ public sealed class FileService
         if (bytes.Length == 0) throw new DomainException("El archivo está vacío.");
 
         var (contentType, ext) = Sniff(bytes);
-        if (contentType is null) throw new DomainException("Formato no soportado. Subí una imagen (JPG, PNG, WEBP, HEIC) o un PDF.");
+        if (contentType is null) throw new DomainException("Formato no soportado. Suba una imagen (JPG, PNG, WEBP, HEIC) o un PDF.");
         var isImage = contentType.StartsWith("image/", StringComparison.Ordinal);
         if (imagesOnly && !isImage) throw new DomainException("Solo se permiten imágenes.");
         if (bytes.Length > (isImage ? MaxImageBytes : MaxDocumentBytes))

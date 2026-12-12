@@ -53,7 +53,7 @@ public sealed class CreateSaleRequestValidator : AbstractValidator<CreateSaleReq
 {
     public CreateSaleRequestValidator()
     {
-        RuleFor(x => x.Lines).NotEmpty().WithMessage("Agregá al menos un producto a la venta.");
+        RuleFor(x => x.Lines).NotEmpty().WithMessage("Agregue al menos un producto a la venta.");
         RuleForEach(x => x.Lines).ChildRules(line =>
         {
             line.RuleFor(l => l.Quantity).GreaterThan(0).WithName("La cantidad");
@@ -63,7 +63,7 @@ public sealed class CreateSaleRequestValidator : AbstractValidator<CreateSaleReq
             line.RuleFor(l => l.Description).NotEmpty().When(l => l.InventoryItemId is null)
                 .WithMessage("Los ítems sin producto de inventario necesitan una descripción.");
         });
-        RuleFor(x => x.Payments).NotEmpty().WithMessage("Indicá al menos un medio de pago.");
+        RuleFor(x => x.Payments).NotEmpty().WithMessage("Indique al menos un medio de pago.");
         RuleForEach(x => x.Payments).ChildRules(p =>
         {
             p.RuleFor(x => x.Method).IsInEnum().WithName("El medio de pago");

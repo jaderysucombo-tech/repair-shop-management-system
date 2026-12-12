@@ -18,7 +18,7 @@ public sealed class IntegrationFactAttribute : FactAttribute
     public IntegrationFactAttribute()
     {
         if (string.IsNullOrWhiteSpace(TestDatabase.ServerConnection))
-            Skip = "Definí REPAIRSHOP_TEST_CONNECTION para correr los tests de integración.";
+            Skip = "Defina REPAIRSHOP_TEST_CONNECTION para correr los tests de integración.";
     }
 }
 

@@ -83,7 +83,7 @@ public sealed class Sale : IShopScoped
         if (userId == Guid.Empty) throw new DomainException("La venta debe tener un usuario.");
         if (lines.Count == 0) throw new DomainException("La venta debe tener al menos un ítem.");
         if (lines.Count > 200) throw new DomainException("La venta admite hasta 200 ítems.");
-        if (payments.Count == 0) throw new DomainException("Registrá al menos un pago.");
+        if (payments.Count == 0) throw new DomainException("Registre al menos un pago.");
         if (globalDiscount < 0) throw new DomainException("El descuento no puede ser negativo.");
 
         ShopId = shopId;
@@ -150,7 +150,7 @@ public sealed class Sale : IShopScoped
             refund.AddLine(line.Id, qty, Money.Round(NetUnitPrice(line) * qty));
         }
 
-        if (refund.Lines.Count == 0) throw new DomainException("Indicá al menos un ítem a devolver.");
+        if (refund.Lines.Count == 0) throw new DomainException("Indique al menos un ítem a devolver.");
 
         // Avoid rounding leftovers: the last refund that returns everything returns the exact remaining amount.
         var remaining = Total - RefundedAmount;
@@ -168,7 +168,7 @@ public sealed class Sale : IShopScoped
     {
         if (Status != SaleStatus.Completed) throw new DomainException("Solo se puede anular una venta sin devoluciones.");
         reason = (reason ?? "").Trim();
-        if (reason.Length < 3) throw new DomainException("Indicá el motivo de la anulación.");
+        if (reason.Length < 3) throw new DomainException("Indique el motivo de la anulación.");
 
         var refund = Refund(_lines.ToDictionary(l => l.Id, l => l.Quantity), method, restock: true, reason, userId, cashSessionId, nowUtc);
         Status = SaleStatus.Voided;

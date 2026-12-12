@@ -88,7 +88,7 @@ public class InventoryAndCashTests
     [Fact]
     public void Outbox_retries_with_backoff_then_gives_up()
     {
-        var item = new NotificationOutboxItem(Guid.NewGuid(), NotificationChannel.WhatsApp, "5491123456789", "Aviso", "Tu equipo está listo",
+        var item = new NotificationOutboxItem(Guid.NewGuid(), NotificationChannel.WhatsApp, "5491123456789", "Aviso", "Su equipo está listo",
             OutboxStatus.Pending, "k", "repair_order", Guid.NewGuid(), T0);
 
         item.RegisterFailure("timeout", permanent: false, T0);
@@ -106,7 +106,7 @@ public class InventoryAndCashTests
     [Fact]
     public void Permanent_failure_cancels_immediately_and_sent_messages_are_final()
     {
-        var item = new NotificationOutboxItem(Guid.NewGuid(), NotificationChannel.Sms, "5491123456789", "Aviso", "Tu equipo está listo",
+        var item = new NotificationOutboxItem(Guid.NewGuid(), NotificationChannel.Sms, "5491123456789", "Aviso", "Su equipo está listo",
             OutboxStatus.Pending, "k2", "repair_order", Guid.NewGuid(), T0);
         item.RegisterFailure("número inválido", permanent: true, T0);
         item.Status.Should().Be(OutboxStatus.Cancelled);

@@ -51,7 +51,7 @@ test('parts come from Effi and the remission is created when the repair is finis
   await page.getByRole('tab', { name: /^Checklists/ }).click()
   for (const item of QA_ITEMS) await page.getByRole('group', { name: item }).getByRole('button', { name: 'OK' }).click()
   await page.getByRole('button', { name: 'Aprobar control' }).click()
-  await moveOrderTo(page, 'Listo para retirar')
+  await moveOrderTo(page, 'Listo para entregar')
 
   await page.goto(orderUrl + '?tab=parts')
   await page.getByRole('tab', { name: /^Repuestos/ }).click()

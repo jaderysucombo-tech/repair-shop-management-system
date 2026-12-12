@@ -56,7 +56,7 @@ export function PaymentsPanel({ order }: { order: RepairOrder }) {
             {can('sales') && !cancelled ? (
               <div className="flex flex-wrap gap-2">
                 <Button variant="primary" onClick={() => setPaying(true)}>
-                  Registrar pago / seña
+                  Registrar pago / abono
                 </Button>
               </div>
             ) : null}
@@ -87,7 +87,7 @@ export function PaymentsPanel({ order }: { order: RepairOrder }) {
               {payments.data!.map((p) => (
                 <tr key={p.id}>
                   <Td className="whitespace-nowrap text-slate-600">{dateTime(p.createdAtUtc)}</Td>
-                  <Td>{p.type === 'Refund' ? <Badge tone="rose">Devolución</Badge> : p.isDeposit ? <Badge tone="indigo">Seña</Badge> : <Badge tone="green">Pago</Badge>}</Td>
+                  <Td>{p.type === 'Refund' ? <Badge tone="rose">Devolución</Badge> : p.isDeposit ? <Badge tone="indigo">Abono</Badge> : <Badge tone="green">Pago</Badge>}</Td>
                   <Td>{PAYMENT_METHOD[p.method]}</Td>
                   <Td className="text-slate-500">{p.reference ?? '—'}</Td>
                   <Td align="right" className={p.type === 'Refund' ? 'text-rose-700' : undefined}>
@@ -143,7 +143,7 @@ function PaymentDialog({ order, balance, currency, onClose, onDone }: { order: R
       size="sm"
       onClose={onClose}
       title="Registrar pago"
-      description={balance > 0 ? `Saldo: ${money(balance, currency)}` : 'La orden no tiene saldo pendiente: se registra como seña.'}
+      description={balance > 0 ? `Saldo: ${money(balance, currency)}` : 'La orden no tiene saldo pendiente: se registra como abono.'}
       footer={
         <>
           <Button onClick={onClose}>Cancelar</Button>

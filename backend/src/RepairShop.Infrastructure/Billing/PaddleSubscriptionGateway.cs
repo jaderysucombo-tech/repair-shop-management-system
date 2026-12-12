@@ -47,7 +47,7 @@ public sealed class PaddleSubscriptionGateway : IPaddleSubscriptionGateway
         // checkout.url is the default payment link (our billing page) with ?_ptxn=txn_...; Paddle.js opens the checkout there.
         var url = data.TryGetProperty("checkout", out var checkout) && checkout.ValueKind == JsonValueKind.Object ? Str(checkout, "url") : null;
         if (string.IsNullOrWhiteSpace(url))
-            throw new DomainException("Paddle no devolvió el link de pago. Revisá que la cuenta tenga configurado el \"default payment link\".");
+            throw new DomainException("Paddle no devolvió el link de pago. Revise que la cuenta tenga configurado el \"default payment link\".");
         return new GatewayCheckout(url, null); // the subscription id arrives with the subscription.created webhook
     }
 
@@ -140,7 +140,7 @@ public sealed class PaddleSubscriptionGateway : IPaddleSubscriptionGateway
             using var res = await _http.CreateClient(HttpClientName).SendAsync(req, ct);
             if (allowNotFound && res.StatusCode == HttpStatusCode.NotFound) return null;
             var body = await res.Content.ReadAsStringAsync(ct);
-            if (!res.IsSuccessStatusCode) throw new DomainException($"Paddle no pudo {what} ({(int)res.StatusCode}). Probá de nuevo en unos minutos.");
+            if (!res.IsSuccessStatusCode) throw new DomainException($"Paddle no pudo {what} ({(int)res.StatusCode}). Pruebe de nuevo en unos minutos.");
             return JsonDocument.Parse(body);
         }
     }
