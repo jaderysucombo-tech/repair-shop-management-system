@@ -33,7 +33,7 @@ const SAMPLE: Record<string, string> = {
   balance_due: '$ 35.000,00',
   promised_date: '10/10/2026',
   quote_amount: '$ 85.000,00',
-  quote_currency: 'ARS',
+  quote_currency: 'COP',
   quote_items: '• Módulo de pantalla x1: $ 70.000,00\n• Mano de obra x1: $ 15.000,00',
   quote_valid_until: '17/10/2026',
   warranty_days: '90',

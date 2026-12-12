@@ -53,10 +53,14 @@ export const OUTBOX_STATUS: Record<OutboxStatus, { label: string; tone: Tone }> 
 
 export const DOCUMENT_TYPE: Record<DocumentType, string> = {
   None: 'Sin documento',
+  CedulaCiudadania: 'Cédula de ciudadanía',
+  Nit: 'NIT',
+  CedulaExtranjeria: 'Cédula de extranjería',
+  Passport: 'Pasaporte',
+  // Argentina (legacy data)
   Dni: 'DNI',
   Cuit: 'CUIT',
   Cuil: 'CUIL',
-  Passport: 'Pasaporte',
 }
 
 export const TAX_CONDITION: Record<TaxCondition, string> = {

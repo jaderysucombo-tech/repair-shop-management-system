@@ -29,23 +29,6 @@ const NAV: { section: string; items: NavItem[] }[] = [
     ],
   },
   {
-    section: 'Ventas',
-    items: [
-      { to: '/pos', label: 'Punto de venta', icon: '⌁', permission: 'sales' },
-      { to: '/sales', label: 'Ventas', icon: '≡', permission: 'sales' },
-      { to: '/cash', label: 'Caja', icon: '$', permission: 'sales' },
-      { to: '/invoices', label: 'Facturas', icon: '▤', permission: 'sales' },
-    ],
-  },
-  {
-    section: 'Stock',
-    items: [
-      { to: '/inventory', label: 'Inventario', icon: '▣' },
-      { to: '/purchases', label: 'Compras', icon: '⇩', permission: 'inventory.manage' },
-      { to: '/transfers', label: 'Transferencias', icon: '⇄', permission: 'inventory.manage' },
-    ],
-  },
-  {
     section: 'Gestión',
     items: [
       { to: '/reports', label: 'Reportes', icon: '◔', permission: 'reports' },

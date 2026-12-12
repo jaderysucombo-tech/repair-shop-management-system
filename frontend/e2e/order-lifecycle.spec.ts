@@ -1,12 +1,11 @@
 import { expect, test } from '@playwright/test'
-import { createOrderViaUi, ensureCashOpen, login, moveOrderTo } from './helpers'
+import { createOrderViaUi, login, moveOrderTo } from './helpers'
 
 const QA_ITEMS = ['Enciende', 'Pantalla', 'Táctil', 'Cámaras', 'Audio / parlantes', 'Micrófono', 'Botones', 'Carga', 'WiFi / señal / Bluetooth', 'Face ID / huella']
 
 test('an order goes from reception to delivery: quote, QA, payment and warranty', async ({ page }) => {
   test.setTimeout(120_000)
   await login(page, 'admin')
-  await ensureCashOpen(page)
   const code = await createOrderViaUi(page)
   const orderUrl = page.url()
 

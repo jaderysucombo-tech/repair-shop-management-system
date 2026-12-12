@@ -133,8 +133,9 @@ export async function put<T>(url: string, body?: unknown): Promise<T> {
   return res.data?.data
 }
 
-export async function del(url: string): Promise<void> {
-  await http.delete(url)
+export async function del<T = void>(url: string): Promise<T> {
+  const res = await http.delete<ApiResponse<T>>(url)
+  return res.data?.data as T
 }
 
 export async function upload<T>(url: string, file: File, fields?: Record<string, string>, params?: object): Promise<T> {

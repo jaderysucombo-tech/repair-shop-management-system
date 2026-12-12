@@ -18,7 +18,8 @@ public sealed class JobsOptions
     public bool Enabled { get; set; } = true;
     public int RemindersIntervalMinutes { get; set; } = 60;
     public int QuoteExpiryIntervalMinutes { get; set; } = 30;
-    public int ExchangeRatesIntervalMinutes { get; set; } = 360;
+    /// <summary>USD/ARS rates (Argentina). 0 = disabled, the default: the shops bill in COP through Effi.</summary>
+    public int ExchangeRatesIntervalMinutes { get; set; } = 0;
     public int CleanupIntervalMinutes { get; set; } = 720;
 }
 
@@ -54,7 +55,8 @@ public sealed class ScheduledJobsService : BackgroundService
             await RunIfDueAsync("quotes.expire", _opt.QuoteExpiryIntervalMinutes, sp => sp.GetRequiredService<QuoteService>().ExpireDueAsync(stoppingToken), stoppingToken);
             await RunIfDueAsync("orders.ready_reminders", _opt.RemindersIntervalMinutes, sp => sp.GetRequiredService<ReminderService>().SendReadyRemindersAsync(stoppingToken), stoppingToken);
             await RunIfDueAsync("orders.feedback_surveys", _opt.RemindersIntervalMinutes, sp => sp.GetRequiredService<ReminderService>().SendFeedbackSurveysAsync(stoppingToken), stoppingToken);
-            await RunIfDueAsync("currency.refresh", _opt.ExchangeRatesIntervalMinutes, sp => sp.GetRequiredService<ExchangeRateService>().RefreshFromProviderAsync(stoppingToken), stoppingToken);
+            if (_opt.ExchangeRatesIntervalMinutes > 0)
+                await RunIfDueAsync("currency.refresh", _opt.ExchangeRatesIntervalMinutes, sp => sp.GetRequiredService<ExchangeRateService>().RefreshFromProviderAsync(stoppingToken), stoppingToken);
             await RunIfDueAsync("maintenance.cleanup", _opt.CleanupIntervalMinutes, sp => CleanupAsync(sp, stoppingToken), stoppingToken);
 
             try { await Task.Delay(TimeSpan.FromMinutes(1), stoppingToken); }

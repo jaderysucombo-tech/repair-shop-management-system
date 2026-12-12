@@ -10,7 +10,7 @@ import { Alert, Badge, Button, Card, Checkbox, EmptyState, Field, Input, Loading
 import { dateTime, money, parseAmount } from '../../../lib/format'
 import { openPdf } from '../../../lib/files'
 import { QUOTE_ITEM_KIND, QUOTE_STATUS_TONE } from '../../../lib/labels'
-import { ItemPicker } from '../../inventory/ItemPicker'
+import { EffiArticlePicker } from '../../effi/EffiArticlePicker'
 
 export function QuotesPanel({ order }: { order: RepairOrder }) {
   const { can } = useSession()
@@ -40,7 +40,7 @@ export function QuotesPanel({ order }: { order: RepairOrder }) {
               setEditing({
                 initial: latest
                   ? { currency: latest.currency, items: latest.items.map(toInput), discountAmount: latest.discountAmount, warrantyDays: latest.warrantyDays, notes: latest.notes }
-                  : { currency: order.currency || 'ARS', items: [{ kind: 'Labor', description: 'Mano de obra', quantity: 1, unitPrice: 0 }], discountAmount: 0 },
+                  : { currency: order.currency || 'COP', items: [{ kind: 'Labor', description: 'Mano de obra', quantity: 1, unitPrice: 0 }], discountAmount: 0 },
               })
             }
           >
@@ -164,7 +164,6 @@ function QuoteEditor({ order, quote, initial, onClose, onSaved }: { order: Repai
   const [notes, setNotes] = useState(initial.notes ?? '')
   const [error, setError] = useState<string | null>(null)
   const suggestions = useQuery({ queryKey: ['order', order.id, 'suggestions', false], queryFn: () => ordersApi.suggestions(order.id, false), staleTime: 5 * 60_000 })
-  const [brand, model] = splitDevice(order.deviceLabel)
 
   const subtotal = items.reduce((s, i) => s + Math.round((parseAmount(i.priceText) ?? 0) * i.quantity * 100) / 100, 0)
   const discountValue = parseAmount(discount) ?? 0
@@ -234,7 +233,6 @@ function QuoteEditor({ order, quote, initial, onClose, onSaved }: { order: Repai
                 <Input inputMode="decimal" value={it.priceText} onChange={(e) => setItems((p) => p.map((x, i) => (i === idx ? { ...x, priceText: e.target.value } : x)))} />
               </Field>
               <div className="col-span-3 flex items-center justify-end gap-1 sm:col-span-2">
-                {it.inventoryItemId ? <Badge tone="indigo">Stock</Badge> : null}
                 <Button size="sm" variant="ghost" aria-label="Quitar ítem" onClick={() => setItems((p) => p.filter((_, i) => i !== idx))}>
                   ✕
                 </Button>
@@ -242,11 +240,9 @@ function QuoteEditor({ order, quote, initial, onClose, onSaved }: { order: Repai
             </div>
           ))}
           <div className="grid gap-2 sm:grid-cols-[1fr_auto]">
-            <ItemPicker
-              brand={brand}
-              model={model}
-              placeholder="Agregar repuesto del inventario…"
-              onSelect={(i) => setItems((p) => [...p, { kind: 'Part', description: i.name, quantity: 1, unitPrice: i.salePrice ?? 0, priceText: String(i.salePrice ?? '').replace('.', ','), inventoryItemId: i.id }])}
+            <EffiArticlePicker
+              placeholder="Agregar repuesto desde Effi…"
+              onSelect={(a) => setItems((p) => [...p, { kind: 'Part', description: a.description, quantity: 1, unitPrice: a.suggestedPrice ?? 0, priceText: String(a.suggestedPrice ?? '').replace('.', ',') }])}
             />
             <Button onClick={() => setItems((p) => [...p, { kind: 'Labor', description: '', quantity: 1, unitPrice: 0, priceText: '' }])}>+ Ítem libre</Button>
           </div>
@@ -272,7 +268,7 @@ function QuoteEditor({ order, quote, initial, onClose, onSaved }: { order: Repai
         <div className="grid gap-3 sm:grid-cols-4">
           <Field label="Moneda">
             <Select value={currency} onChange={(e) => setCurrency(e.target.value)}>
-              <option value="ARS">ARS</option>
+              <option value="COP">COP</option>
               <option value="USD">USD</option>
             </Select>
           </Field>
@@ -391,10 +387,4 @@ function DecideDialog({ order, quote, approve, onClose, onDone }: { order: Repai
       </div>
     </Modal>
   )
-}
-
-function splitDevice(label: string): [string | undefined, string | undefined] {
-  const clean = label.replace(/\s*\(.*\)\s*$/, '')
-  const [brand, ...rest] = clean.split(' ')
-  return [brand || undefined, rest.join(' ') || undefined]
 }

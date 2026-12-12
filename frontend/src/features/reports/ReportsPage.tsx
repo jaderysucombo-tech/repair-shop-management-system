@@ -10,7 +10,7 @@ import { amounts, date, dateTime, money, number, percent, todayIso } from '../..
 import { downloadFile } from '../../lib/files'
 import { PAYMENT_METHOD } from '../../lib/labels'
 
-type Report = 'revenue' | 'margins' | 'repair-times' | 'quotes' | 'top-issues' | 'technicians' | 'warranty' | 'feedback' | 'inventory'
+type Report = 'revenue' | 'margins' | 'repair-times' | 'quotes' | 'top-issues' | 'technicians' | 'warranty' | 'feedback'
 
 const TABS: { value: Report; label: string }[] = [
   { value: 'revenue', label: 'Ingresos' },
@@ -21,7 +21,6 @@ const TABS: { value: Report; label: string }[] = [
   { value: 'technicians', label: 'Técnicos' },
   { value: 'warranty', label: 'Garantías' },
   { value: 'feedback', label: 'Satisfacción' },
-  { value: 'inventory', label: 'Stock valorizado' },
 ]
 
 const PRESETS: { value: string; label: string; range: () => [string, string] }[] = [
@@ -80,15 +79,14 @@ export function ReportsPage() {
         title="Reportes"
         subtitle="Montos por moneda y convertidos con la cotización de cada día."
         actions={
-          <Button variant="ghost" onClick={() => void downloadFile(exportPaths.report(tab), `reporte-${tab}.xlsx`, tab === 'inventory' ? undefined : { ...range, groupBy })}>
+          <Button variant="ghost" onClick={() => void downloadFile(exportPaths.report(tab), `reporte-${tab}.xlsx`, { ...range, groupBy })}>
             Exportar a Excel
           </Button>
         }
       />
       <Card className="mb-4">
         <div className="flex flex-wrap items-end gap-3">
-          {tab !== 'inventory' ? (
-            <>
+          <>
               <Select className="w-48" value={preset} onChange={(e) => set('p', e.target.value)} aria-label="Período">
                 {PRESETS.map((p) => (
                   <option key={p.value} value={p.value}>
@@ -114,10 +112,7 @@ export function ReportsPage() {
                   <option value="month">Por mes</option>
                 </Select>
               ) : null}
-            </>
-          ) : (
-            <span className="text-sm text-slate-500">Foto actual del inventario.</span>
-          )}
+          </>
         </div>
       </Card>
       <Tabs<Report> className="mb-4" value={tab} onChange={(v) => set('r', v)} tabs={TABS} />
@@ -130,7 +125,6 @@ export function ReportsPage() {
       {tab === 'technicians' ? <TechniciansView range={range} /> : null}
       {tab === 'warranty' ? <WarrantyView range={range} /> : null}
       {tab === 'feedback' ? <FeedbackView range={range} /> : null}
-      {tab === 'inventory' ? <InventoryView /> : null}
     </div>
   )
 }
@@ -479,59 +473,6 @@ function FeedbackView({ range }: { range: ReportRange }) {
               )}
             </Card>
           </div>
-        </>
-      )}
-    </Result>
-  )
-}
-
-function InventoryView() {
-  const q = useQuery({ queryKey: ['reports', 'inventory'], queryFn: reportsApi.inventory })
-  return (
-    <Result q={q}>
-      {(r) => (
-        <>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <Stat label="Valor del stock (a costo)" value={<span className="text-base">{amounts(r.totalValue)}</span>} tone="good" />
-            <Stat label="Ítems con stock bajo" value={r.lowStockCount} tone={r.lowStockCount > 0 ? 'warn' : 'good'} hint={r.lowStockCount > 0 ? <Link to="/inventory?lowStock=1" className="text-brand-700 underline">Ver y reponer</Link> : undefined} />
-          </div>
-          <Card padded={false}>
-            <Table>
-              <thead className="bg-slate-50">
-                <tr>
-                  <Th>Ítem</Th>
-                  <Th>Categoría</Th>
-                  <Th align="right">Stock</Th>
-                  <Th align="right">Reservado</Th>
-                  <Th align="right">Mínimo</Th>
-                  <Th align="right">Costo</Th>
-                  <Th align="right">Valor</Th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {r.rows.map((row) => (
-                  <tr key={row.id}>
-                    <Td>
-                      {row.name} <span className="text-xs text-slate-400">{row.sku}</span>
-                    </Td>
-                    <Td>{row.category ?? '—'}</Td>
-                    <Td align="right">
-                      {row.lowStock ? (
-                        <Badge tone="amber" className="mr-1">
-                          bajo
-                        </Badge>
-                      ) : null}
-                      {row.onHand}
-                    </Td>
-                    <Td align="right">{row.reserved || '—'}</Td>
-                    <Td align="right">{row.minStock}</Td>
-                    <Td align="right">{money(row.unitCost, row.currency ?? 'ARS')}</Td>
-                    <Td align="right">{money(row.value, row.currency ?? 'ARS')}</Td>
-                  </tr>
-                ))}
-              </tbody>
-            </Table>
-          </Card>
         </>
       )}
     </Result>

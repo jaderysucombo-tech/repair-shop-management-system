@@ -7,7 +7,7 @@ export function useShopSettings() {
 }
 
 export function useDefaultCurrency(): string {
-  return useShopSettings().data?.defaultCurrency ?? 'ARS'
+  return useShopSettings().data?.defaultCurrency ?? 'COP'
 }
 
-export const CURRENCIES = ['ARS', 'USD']
+export const CURRENCIES = ['COP', 'USD']

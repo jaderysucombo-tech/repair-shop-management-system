@@ -89,7 +89,7 @@ export function CustomerForm({ initial, customerId, submitLabel = 'Guardar', onS
           <div className="grid gap-3 sm:grid-cols-3">
             <Field label="Documento">
               <Select value={v.documentType} onChange={(e) => set('documentType', e.target.value as DocumentType)}>
-                {(Object.keys(DOCUMENT_TYPE) as DocumentType[]).map((d) => (
+                {(['None', 'CedulaCiudadania', 'Nit', 'CedulaExtranjeria', 'Passport'] as DocumentType[]).map((d) => (
                   <option key={d} value={d}>
                     {DOCUMENT_TYPE[d]}
                   </option>

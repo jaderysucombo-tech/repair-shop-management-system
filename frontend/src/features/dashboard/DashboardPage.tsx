@@ -24,7 +24,7 @@ export function DashboardPage() {
   if (summary.isLoading) return <Loading />
   if (summary.isError) return <ErrorState error={errorMessage(summary.error)} onRetry={() => summary.refetch()} />
   const s = summary.data!
-  const currency = s.reportingCurrency ?? 'ARS'
+  const currency = s.reportingCurrency ?? 'COP'
 
   return (
     <div className="space-y-6">
@@ -38,16 +38,10 @@ export function DashboardPage() {
                 + Nueva orden
               </Button>
             ) : null}
-            {can('sales') ? <Button onClick={() => navigate('/pos')}>Punto de venta</Button> : null}
           </>
         }
       />
 
-      {can('sales') && !s.cashSessionOpen ? (
-        <Alert tone="amber" title="La caja está cerrada">
-          Abrila para registrar cobros en efectivo. <Link to="/cash" className="font-medium underline">Ir a Caja</Link>
-        </Alert>
-      ) : null}
       {s.missingRates && s.missingRates.length > 0 ? (
         <Alert tone="amber" title="Faltan cotizaciones">
           No hay tipo de cambio cargado para {s.missingRates.join(', ')}; esos montos no se suman al total en {currency}.

@@ -19,13 +19,14 @@ const TABS: { value: Tab; label: string }[] = [
   { value: 'general', label: 'Negocio' },
   { value: 'operation', label: 'Operación' },
   { value: 'templates', label: 'Mensajes' },
-  { value: 'integrations', label: 'Integraciones' },
+  { value: 'integrations', label: 'Effi e integraciones' },
   { value: 'users', label: 'Usuarios' },
   { value: 'branches', label: 'Sucursales' },
   { value: 'audit', label: 'Auditoría' },
 ]
 
 const TIME_ZONES = [
+  'America/Bogota',
   'America/Argentina/Buenos_Aires',
   'America/Argentina/Cordoba',
   'America/Argentina/Mendoza',
@@ -36,7 +37,6 @@ const TIME_ZONES = [
   'America/Asuncion',
   'America/Sao_Paulo',
   'America/Lima',
-  'America/Bogota',
   'America/Mexico_City',
   'Europe/Madrid',
   'UTC',
@@ -118,7 +118,7 @@ function SettingsEditor({ settings, section }: { settings: ShopSettings; section
               <Field label="Razón social" error={errors.legalName}>
                 <Input value={text('legalName')} onChange={(e) => set('legalName', e.target.value)} />
               </Field>
-              <Field label="CUIT" error={errors.taxId}>
+              <Field label="NIT" error={errors.taxId}>
                 <Input value={text('taxId')} onChange={(e) => set('taxId', e.target.value)} placeholder="20-12345678-9" />
               </Field>
               <Field label="Condición frente al IVA">
@@ -222,14 +222,6 @@ function SettingsEditor({ settings, section }: { settings: ShopSettings; section
                 </Field>
               </div>
             </div>
-          </Card>
-          <Card title="Caja">
-            <Checkbox
-              checked={v.requireOpenCashSession}
-              onChange={(e) => set('requireOpenCashSession', e.target.checked)}
-              label="Exigir caja abierta para cobrar"
-              description="Recomendado: todos los cobros quedan dentro de un turno y se pueden arquear."
-            />
           </Card>
         </>
       )}

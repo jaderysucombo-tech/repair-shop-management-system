@@ -506,7 +506,7 @@ export function SuggestionsPanel({ order }: { order: RepairOrder }) {
                     {o.code} · {o.device}
                   </a>
                   <span className="text-slate-600">
-                    {o.total ? money(o.total, o.currency ?? 'ARS') : '—'} {o.hoursToReady ? `· ${Math.round(o.hoursToReady)} h` : ''}
+                    {o.total ? money(o.total, o.currency ?? 'COP') : '—'} {o.hoursToReady ? `· ${Math.round(o.hoursToReady)} h` : ''}
                   </span>
                 </div>
                 <p className="text-slate-500">{o.issueDescription}</p>
