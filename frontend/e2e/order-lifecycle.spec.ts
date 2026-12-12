@@ -1,12 +1,11 @@
 import { expect, test } from '@playwright/test'
-import { createOrderViaUi, ensureCashOpen, login, moveOrderTo } from './helpers'
+import { createOrderViaUi, login, moveOrderTo } from './helpers'
 
 const QA_ITEMS = ['Enciende', 'Pantalla', 'Táctil', 'Cámaras', 'Audio / parlantes', 'Micrófono', 'Botones', 'Carga', 'WiFi / señal / Bluetooth', 'Face ID / huella']
 
 test('an order goes from reception to delivery: quote, QA, payment and warranty', async ({ page }) => {
   test.setTimeout(120_000)
   await login(page, 'admin')
-  await ensureCashOpen(page)
   const code = await createOrderViaUi(page)
   const orderUrl = page.url()
 
@@ -32,11 +31,11 @@ test('an order goes from reception to delivery: quote, QA, payment and warranty'
   await page.getByRole('button', { name: 'Aprobar control' }).click()
   await expect(page.getByText(/^Aprobado/).first()).toBeVisible()
 
-  await moveOrderTo(page, 'Listo para retirar')
+  await moveOrderTo(page, 'Listo para entregar')
 
   // Pay the balance, then deliver.
   await page.getByRole('tab', { name: /^Pagos/ }).click()
-  await page.getByRole('button', { name: 'Registrar pago / seña' }).click()
+  await page.getByRole('button', { name: 'Registrar pago / abono' }).click()
   await page.getByLabel('Medio de pago').selectOption('Transfer')
   await page.getByRole('button', { name: /^Registrar \$/ }).click()
   await expect(page.getByText('Pago registrado')).toBeVisible()
@@ -48,6 +47,6 @@ test('an order goes from reception to delivery: quote, QA, payment and warranty'
   // History keeps every step.
   await page.goto(orderUrl + '?tab=history')
   await page.getByRole('tab', { name: /^Historial/ }).click()
-  for (const label of ['En diagnóstico', 'En reparación', 'Listo para retirar', 'Entregado']) await expect(page.getByText(label).first()).toBeVisible()
+  for (const label of ['En diagnóstico', 'En reparación', 'Listo para entregar', 'Entregado']) await expect(page.getByText(label).first()).toBeVisible()
   expect(code).toMatch(/^#\d+$/)
 })

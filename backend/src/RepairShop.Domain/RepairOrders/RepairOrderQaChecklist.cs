@@ -80,7 +80,7 @@ public sealed class RepairOrderQaChecklist : IShopScoped
         var checks = new[] { powersOn, screenOk, touchOk, camerasOk, audioOk, microphoneOk, buttonsOk, chargingOk, connectivityOk, biometricsOk };
         if (approve)
         {
-            if (checks.All(c => c is null)) throw new DomainException("Completá al menos un control antes de aprobar.");
+            if (checks.All(c => c is null)) throw new DomainException("Complete al menos un control antes de aprobar.");
             if (checks.Any(c => c == false)) throw new DomainException("No se puede aprobar: hay controles con falla.");
         }
 

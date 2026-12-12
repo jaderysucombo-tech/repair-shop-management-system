@@ -31,7 +31,7 @@ export function TrackingPage() {
   if (q.isLoading) {
     return (
       <Shell>
-        <Loading label="Buscando tu orden…" />
+        <Loading label="Buscando su orden…" />
       </Shell>
     )
   }
@@ -41,7 +41,7 @@ export function TrackingPage() {
       <Shell>
         <div className="rounded-2xl bg-white p-8 text-center shadow-sm">
           <p className="text-lg font-semibold text-slate-900">{status === 404 ? 'No encontramos esta orden' : 'No pudimos cargar la orden'}</p>
-          <p className="mt-2 text-sm text-slate-600">{status === 404 ? 'Revisá que el link esté completo o pedile uno nuevo al taller.' : errorMessage(q.error)}</p>
+          <p className="mt-2 text-sm text-slate-600">{status === 404 ? 'Revise que el link esté completo o pídale uno nuevo al taller.' : errorMessage(q.error)}</p>
           {status !== 404 ? (
             <Button className="mt-4" onClick={() => void q.refetch()}>
               Reintentar
@@ -58,16 +58,16 @@ export function TrackingPage() {
     <Shell shop={data.shop}>
       <div className="space-y-4">
         {payStatus === 'approved' ? (
-          <Alert tone="green" title="¡Recibimos tu pago!">
+          <Alert tone="green" title="¡Recibimos su pago!">
             Puede demorar unos minutos en verse reflejado acá.
           </Alert>
         ) : payStatus === 'pending' || payStatus === 'in_process' ? (
-          <Alert tone="amber" title="Tu pago está pendiente">
-            Te avisamos cuando se acredite.
+          <Alert tone="amber" title="Su pago está pendiente">
+            Le avisamos cuando se acredite.
           </Alert>
         ) : payStatus === 'rejected' || payStatus === 'null' ? (
           <Alert tone="rose" title="El pago no se completó">
-            Podés intentarlo de nuevo.
+            Puede intentarlo de nuevo.
           </Alert>
         ) : null}
         <StatusCard data={data} />
@@ -191,8 +191,8 @@ function StatusCard({ data }: { data: PublicTracking }) {
         </div>
       </dl>
       {o.status === 'Ready' ? (
-        <Alert tone="green" className="mt-4" title="¡Tu equipo está listo!">
-          {data.shop.pickupHours ? `Podés retirarlo ${data.shop.pickupHours}.` : 'Ya podés pasar a retirarlo.'}
+        <Alert tone="green" className="mt-4" title="¡Su equipo está listo!">
+          {data.shop.pickupHours ? `Puede retirarlo ${data.shop.pickupHours}.` : 'Ya puede pasar a retirarlo.'}
           {data.shop.address ? ` Dirección: ${data.shop.address}.` : ''}
         </Alert>
       ) : null}
@@ -276,8 +276,8 @@ function QuoteCard({ token, data }: { token: string; data: PublicTracking }) {
           open
           size="sm"
           onClose={() => setDeciding(null)}
-          title={deciding === 'approve' ? '¿Aprobás el presupuesto?' : '¿Rechazás el presupuesto?'}
-          description={deciding === 'approve' ? `Total ${money(quote.total, quote.currency)}. El taller empieza la reparación.` : 'Te avisamos cuando puedas retirar el equipo.'}
+          title={deciding === 'approve' ? '¿Aprueba el presupuesto?' : '¿Rechaza el presupuesto?'}
+          description={deciding === 'approve' ? `Total ${money(quote.total, quote.currency)}. El taller empieza la reparación.` : 'Le avisamos cuando puedas retirar el equipo.'}
           footer={
             <>
               <Button onClick={() => setDeciding(null)}>Volver</Button>
@@ -347,17 +347,17 @@ function FeedbackCard({ token, data, highlight }: { token: string; data: PublicT
 
   if (data.feedbackSubmitted && !result) {
     return (
-      <Section title="Tu opinión">
-        <p className="text-sm text-slate-600">¡Gracias por contarnos cómo te fue!</p>
+      <Section title="Su opinión">
+        <p className="text-sm text-slate-600">¡Gracias por contarnos cómo le fue!</p>
       </Section>
     )
   }
 
   return (
-    <Section title="¿Cómo te atendimos?" innerRef={ref} className={highlight ? 'ring-2 ring-brand-400' : undefined}>
+    <Section title="¿Cómo le atendimos?" innerRef={ref} className={highlight ? 'ring-2 ring-brand-400' : undefined}>
       {result ? (
         <div className="space-y-3 text-sm">
-          <p className="text-slate-700">¡Gracias por tu opinión! Nos ayuda a mejorar.</p>
+          <p className="text-slate-700">¡Gracias por su opinión! Nos ayuda a mejorar.</p>
           {result.googleReviewUrl && score >= 4 ? (
             <a href={result.googleReviewUrl} target="_blank" rel="noreferrer" className="inline-flex rounded-lg bg-brand-600 px-4 py-2 font-medium text-white">
               Dejanos una reseña en Google ★
@@ -383,7 +383,7 @@ function FeedbackCard({ token, data, highlight }: { token: string; data: PublicT
           </div>
           {score > 0 ? (
             <>
-              <Textarea rows={3} value={comment} onChange={(e) => setComment(e.target.value)} placeholder={score >= 4 ? '¿Qué fue lo que más te gustó?' : '¿Qué podemos mejorar?'} aria-label="Comentario" />
+              <Textarea rows={3} value={comment} onChange={(e) => setComment(e.target.value)} placeholder={score >= 4 ? '¿Qué fue lo que más le gustó?' : '¿Qué podemos mejorar?'} aria-label="Comentario" />
               <Button variant="primary" className="w-full" loading={send.isPending} onClick={() => send.mutate()}>
                 Enviar
               </Button>
@@ -412,7 +412,7 @@ function ContactCard({ data }: { data: PublicTracking }) {
         <div className="flex flex-wrap gap-2 pt-1">
           {s.whatsAppUrl ? (
             <a href={s.whatsAppUrl} target="_blank" rel="noreferrer" className="inline-flex items-center rounded-lg bg-emerald-600 px-4 py-2 font-medium text-white">
-              Escribinos por WhatsApp
+              Escríbanos por WhatsApp
             </a>
           ) : null}
           {s.phone ? (

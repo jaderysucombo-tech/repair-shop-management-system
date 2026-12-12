@@ -54,7 +54,7 @@ export function UsersTab() {
               <tr key={u.id} className="cursor-pointer hover:bg-slate-50" onClick={() => setEditing(u)}>
                 <Td>
                   <span className="font-medium text-slate-800">{u.displayName}</span>
-                  {u.id === me?.id ? <span className="ml-1 text-xs text-slate-400">(vos)</span> : null}
+                  {u.id === me?.id ? <span className="ml-1 text-xs text-slate-400">(usted)</span> : null}
                   <span className="block text-xs text-slate-500">{u.email}</span>
                 </Td>
                 <Td>{ROLE[u.role]}</Td>
@@ -144,13 +144,13 @@ function InviteDialog({ onClose, onDone }: { onClose: () => void; onDone: (link:
 }
 
 function LinkDialog({ title, link, onClose }: { title: string; link: UserLink; onClose: () => void }) {
-  const text = `Hola ${link.user.displayName}, entrá a este link para crear tu contraseña: ${link.url}`
+  const text = `Hola ${link.user.displayName}, entre a este link para crear su contraseña: ${link.url}`
   return (
     <Modal
       open
       onClose={onClose}
       title={title}
-      description={`Vence ${dateTime(link.expiresAtUtc)}. Compartilo solo con esa persona.`}
+      description={`Vence ${dateTime(link.expiresAtUtc)}. Compártalo solo con esa persona.`}
       footer={
         <Button variant="primary" onClick={onClose}>
           Listo
@@ -260,7 +260,7 @@ function UserDialog({ user, isMe, onClose, onLink }: { user: UserAdmin; isMe: bo
           </Field>
           <Checkbox checked={active} disabled={isMe} onChange={(e) => setActive(e.target.checked)} label="Usuario activo" description="Desactivarlo cierra sus sesiones al instante." />
         </div>
-        {isMe ? <Alert tone="slate">No podés cambiar tu propio rol ni desactivarte.</Alert> : null}
+        {isMe ? <Alert tone="slate">No puede cambiar su propio rol ni desactivarte.</Alert> : null}
 
         <div>
           <p className="mb-2 text-sm font-medium text-slate-700">Acceso a sucursales</p>
@@ -356,7 +356,7 @@ export function BranchesTab() {
               <tr>
                 <Th>Sucursal</Th>
                 <Th>Dirección</Th>
-                <Th>Tu rol</Th>
+                <Th>Su rol</Th>
                 <Th>Estado</Th>
                 <Th />
               </tr>
@@ -404,7 +404,7 @@ function NewBranchDialog({ onClose }: { onClose: () => void }) {
   const create = useMutation({
     mutationFn: () => settingsApi.createBranch({ name: v.name.trim(), phone: v.phone.trim() || null, addressLine: v.addressLine.trim() || null, city: v.city.trim() || null, copyTemplates: v.copyTemplates, copyCatalog: v.copyCatalog }),
     onSuccess: async (b) => {
-      toast.success(`Sucursal ${b.name} creada`, { description: 'Ya podés cambiar a ella desde el selector de arriba.' })
+      toast.success(`Sucursal ${b.name} creada`, { description: 'Ya puede cambiar a ella desde el selector de arriba.' })
       void queryClient.invalidateQueries({ queryKey: ['branches'] })
       // New branch access is part of the session (shop switcher): refresh it.
       await refreshSession()
@@ -417,7 +417,7 @@ function NewBranchDialog({ onClose }: { onClose: () => void }) {
       open
       onClose={onClose}
       title="Nueva sucursal"
-      description="Hereda la configuración de esta sucursal (moneda, términos, avisos). Vos quedás como administrador."
+      description="Hereda la configuración de esta sucursal (moneda, términos, avisos). Usted queda como administrador."
       footer={
         <>
           <Button onClick={onClose}>Cancelar</Button>

@@ -43,7 +43,7 @@ public sealed class ShopIntegration
     {
         if (accessTokenProtected is not null) MercadoPagoAccessTokenProtected = accessTokenProtected.Length == 0 ? null : accessTokenProtected;
         if (webhookSecretProtected is not null) MercadoPagoWebhookSecretProtected = webhookSecretProtected.Length == 0 ? null : webhookSecretProtected;
-        if (enabled && MercadoPagoAccessTokenProtected is null) throw new DomainException("Para habilitar Mercado Pago cargá el access token.");
+        if (enabled && MercadoPagoAccessTokenProtected is null) throw new DomainException("Para habilitar Mercado Pago cargue el access token.");
         MercadoPagoEnabled = enabled;
         UpdatedAtUtc = nowUtc;
     }
@@ -54,7 +54,7 @@ public sealed class ShopIntegration
         if (certificateProtected is not null) FiscalCertificateProtected = certificateProtected.Length == 0 ? null : certificateProtected;
         if (passwordProtected is not null) FiscalCertificatePasswordProtected = passwordProtected.Length == 0 ? null : passwordProtected;
         if (enabled && (FiscalCertificateProtected is null || pointOfSale == 0))
-            throw new DomainException("Para habilitar la facturación cargá el certificado y el punto de venta.");
+            throw new DomainException("Para habilitar la facturación cargue el certificado y el punto de venta.");
 
         FiscalEnabled = enabled;
         FiscalEnvironment = environment;

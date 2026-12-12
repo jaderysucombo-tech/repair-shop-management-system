@@ -39,7 +39,7 @@ export type NotificationChannel = 'WhatsApp' | 'Email' | 'Sms'
 export type UnlockMethod = 'None' | 'Pin' | 'Password' | 'Pattern'
 export type CloudLockStatus = 'Unknown' | 'Off' | 'On'
 export type QuoteItemKind = 'Labor' | 'Part' | 'Other'
-export type DocumentType = 'None' | 'Dni' | 'Cuit' | 'Cuil' | 'Passport'
+export type DocumentType = 'None' | 'Dni' | 'Cuit' | 'Cuil' | 'Passport' | 'CedulaCiudadania' | 'Nit' | 'CedulaExtranjeria'
 export type TaxCondition = 'ConsumidorFinal' | 'ResponsableInscripto' | 'Monotributo' | 'Exento'
 export type AdjustmentType = 'Manual' | 'Purchase' | 'Sale' | 'Consumption' | 'Correction' | 'Return' | 'TransferOut' | 'TransferIn'
 export type CashMovementType = 'Sale' | 'OrderPayment' | 'Income' | 'Expense' | 'Withdrawal' | 'Refund'
@@ -331,6 +331,7 @@ export interface RepairOrder {
   customerPhone: string
   deviceLabel: string
   deviceImei?: string | null
+  deviceSerial?: string | null
   currency: string
   totalAmount: number
   paidAmount: number
@@ -1213,4 +1214,80 @@ export interface SignupInput {
   country: string
   timeZone?: string
   acceptTerms: boolean
+}
+
+// ===== Effi ERP (parts, customers and sales remissions) =====
+export interface EffiSettings {
+  apiConfigured: boolean
+  enabled: boolean
+  sucursal: number
+  bodega: number
+  centroCostos: number
+  tarifaPrecio: number | null
+  formaPago: number
+  medioPago: number | null
+  cajaSucursal: number | null
+  cajaId: number | null
+  vendedor: number | null
+  articuloManoObra: number | null
+  remissionTrigger: OrderStatus
+}
+export type UpdateEffiSettings = Omit<EffiSettings, 'apiConfigured'>
+
+export interface EffiStock {
+  sucursal: number
+  sucursalName: string | null
+  bodega: number
+  bodegaName: string | null
+  stock: number
+  isThisShop: boolean
+}
+export interface EffiArticle {
+  id: number
+  reference: string | null
+  description: string
+  brand: string | null
+  category: string | null
+  managesStock: boolean
+  suggestedPrice: number | null
+  taxIds: number[]
+  stockHere: number | null
+  stock: EffiStock[]
+}
+export interface EffiCustomer {
+  code: number
+  idNumber: string | null
+  name: string
+  phone: string | null
+  email: string | null
+}
+export interface EffiLine {
+  id: Guid
+  effiArticleId: number
+  reference: string | null
+  description: string
+  quantity: number
+  unitPrice: number
+  subtotal: number
+  taxIds: number[]
+  isLabor: boolean
+  createdAtUtc: string
+}
+export type EffiRemissionStatus = 'Pending' | 'Created' | 'Failed'
+export interface EffiRemission {
+  status: EffiRemissionStatus
+  effiRemissionId: string | null
+  effiSucursal: number | null
+  total: number | null
+  lastError: string | null
+  attempts: number
+  updatedAtUtc: string
+}
+export interface OrderEffi {
+  enabled: boolean
+  customerEffiCode: number | null
+  lines: EffiLine[]
+  linesSubtotal: number
+  locked: boolean
+  remission: EffiRemission | null
 }

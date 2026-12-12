@@ -112,6 +112,7 @@ public static class DependencyInjection
         services.AddScoped<IInventoryItemRepository, InventoryItemRepository>();
         services.AddScoped<IInventoryAdjustmentRepository, InventoryAdjustmentRepository>();
         services.AddScoped<IRepairOrderPartUsageRepository, RepairOrderPartUsageRepository>();
+        services.AddScoped<IEffiStore, EffiStore>();
         services.AddScoped<IInventoryReservationRepository, InventoryReservationRepository>();
         services.AddScoped<IInventoryCompatibilityRepository, InventoryCompatibilityRepository>();
         services.AddScoped<ISupplierRepository, SupplierRepository>();
@@ -154,6 +155,16 @@ public static class DependencyInjection
             c.DefaultRequestHeaders.UserAgent.Add(userAgent);
         });
         services.AddSingleton<IMercadoPagoClient, MercadoPagoClient>();
+
+        services.AddHttpClient(EffiClient.HttpClientName, c =>
+        {
+            var baseUrl = config["Integrations:Effi:BaseUrl"] ?? "https://effi.com.co/api/";
+            c.BaseAddress = new Uri(baseUrl.EndsWith('/') ? baseUrl : baseUrl + "/");
+            c.Timeout = TimeSpan.FromSeconds(30);
+            c.DefaultRequestHeaders.UserAgent.Add(userAgent);
+            c.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+        });
+        services.AddSingleton<IEffiClient, EffiClient>();
 
         services.AddHttpClient(ArcaFiscalAuthority.HttpClientName, c =>
         {

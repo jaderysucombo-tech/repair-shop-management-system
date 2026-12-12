@@ -27,9 +27,9 @@ internal sealed class ShopConfiguration : IEntityTypeConfiguration<Shop>
         b.Property(x => x.LegalName).HasMaxLength(160);
         b.Property(x => x.TaxId).HasMaxLength(20);
         b.Property(x => x.Email).HasMaxLength(180);
-        b.Property(x => x.DefaultCurrency).HasMaxLength(3).IsRequired().HasDefaultValue("ARS");
-        b.Property(x => x.ReportingCurrency).HasMaxLength(3).IsRequired().HasDefaultValue("ARS");
-        b.Property(x => x.PhoneCountryCode).HasMaxLength(4).IsRequired().HasDefaultValue("54");
+        b.Property(x => x.DefaultCurrency).HasMaxLength(3).IsRequired().HasDefaultValue("COP");
+        b.Property(x => x.ReportingCurrency).HasMaxLength(3).IsRequired().HasDefaultValue("COP");
+        b.Property(x => x.PhoneCountryCode).HasMaxLength(4).IsRequired().HasDefaultValue("57");
         b.Property(x => x.TimeZone).HasMaxLength(64).IsRequired().HasDefaultValue(Shop.DefaultTimeZone);
         b.Property(x => x.ReceptionTerms).HasMaxLength(4000);
         b.Property(x => x.WarrantyTerms).HasMaxLength(4000);

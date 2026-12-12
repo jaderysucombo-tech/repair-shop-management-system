@@ -1,18 +1,18 @@
-// Formatting for Argentina (es-AR): "$ 1.234,56", "03/10/2026 14:05".
+// Formatting for Colombia (es-CO): "$ 1.234.567", "03/10/2026 14:05".
 
-export const TIME_ZONE = 'America/Argentina/Buenos_Aires'
+export const TIME_ZONE = 'America/Bogota'
 
 const moneyFormatters = new Map<string, Intl.NumberFormat>()
 
-export function money(amount: number | null | undefined, currency = 'ARS'): string {
+export function money(amount: number | null | undefined, currency = 'COP'): string {
   if (amount === null || amount === undefined || Number.isNaN(amount)) return '—'
-  const key = currency || 'ARS'
+  const key = currency || 'COP'
   let f = moneyFormatters.get(key)
   if (!f) {
     try {
-      f = new Intl.NumberFormat('es-AR', { style: 'currency', currency: key, minimumFractionDigits: 2, maximumFractionDigits: 2 })
+      f = new Intl.NumberFormat('es-CO', { style: 'currency', currency: key, minimumFractionDigits: key === 'COP' ? 0 : 2, maximumFractionDigits: 2 })
     } catch {
-      f = new Intl.NumberFormat('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+      f = new Intl.NumberFormat('es-CO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
     }
     moneyFormatters.set(key, f)
   }
@@ -21,12 +21,12 @@ export function money(amount: number | null | undefined, currency = 'ARS'): stri
 
 export function number(value: number | null | undefined, digits = 0): string {
   if (value === null || value === undefined || Number.isNaN(value)) return '—'
-  return new Intl.NumberFormat('es-AR', { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value)
+  return new Intl.NumberFormat('es-CO', { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value)
 }
 
 export function percent(value: number | null | undefined, digits = 0): string {
   if (value === null || value === undefined || Number.isNaN(value)) return '—'
-  return new Intl.NumberFormat('es-AR', { style: 'percent', minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value)
+  return new Intl.NumberFormat('es-CO', { style: 'percent', minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value)
 }
 
 export function amounts(list: { currency: string; amount: number }[] | null | undefined): string {
@@ -43,19 +43,19 @@ function toDate(value: string | Date | null | undefined): Date | null {
 export function dateTime(value: string | Date | null | undefined): string {
   const d = toDate(value)
   if (!d) return '—'
-  return new Intl.DateTimeFormat('es-AR', { timeZone: TIME_ZONE, day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(d)
+  return new Intl.DateTimeFormat('es-CO', { timeZone: TIME_ZONE, day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(d)
 }
 
 export function date(value: string | Date | null | undefined): string {
   const d = toDate(value)
   if (!d) return '—'
-  return new Intl.DateTimeFormat('es-AR', { timeZone: TIME_ZONE, day: '2-digit', month: '2-digit', year: 'numeric' }).format(d)
+  return new Intl.DateTimeFormat('es-CO', { timeZone: TIME_ZONE, day: '2-digit', month: '2-digit', year: 'numeric' }).format(d)
 }
 
 export function time(value: string | Date | null | undefined): string {
   const d = toDate(value)
   if (!d) return '—'
-  return new Intl.DateTimeFormat('es-AR', { timeZone: TIME_ZONE, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(d)
+  return new Intl.DateTimeFormat('es-CO', { timeZone: TIME_ZONE, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(d)
 }
 
 /** DateOnly values from the API ("2026-10-03") without timezone shifts. */
@@ -70,7 +70,7 @@ export function relative(value: string | Date | null | undefined, now = new Date
   if (!d) return '—'
   const diffMs = d.getTime() - now.getTime()
   const abs = Math.abs(diffMs)
-  const rtf = new Intl.RelativeTimeFormat('es-AR', { numeric: 'auto' })
+  const rtf = new Intl.RelativeTimeFormat('es-CO', { numeric: 'auto' })
   const minutes = Math.round(diffMs / 60000)
   if (abs < 3600000) return rtf.format(minutes, 'minute')
   const hours = Math.round(diffMs / 3600000)
@@ -111,7 +111,7 @@ export function parseAmount(value: string): number | null {
   if (lastComma > -1 && lastDot > -1) normalized = lastComma > lastDot ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, '')
   else if (lastComma > -1) normalized = s.replace(/\./g, '').replace(',', '.')
   else if ((s.match(/\./g) ?? []).length > 1) normalized = s.replace(/\./g, '')
-  // es-AR: "2.000" / "15.500" are thousands, not decimals ("1.5" and "0.250" stay decimals).
+  // es-CO: "2.000" / "15.500" are thousands, not decimals ("1.5" and "0.250" stay decimals).
   else if (/^-?[1-9]\d{0,2}\.\d{3}$/.test(s)) normalized = s.replace('.', '')
   const n = Number(normalized)
   return Number.isFinite(n) ? Math.round(n * 100) / 100 : null

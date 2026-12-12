@@ -86,7 +86,7 @@ public sealed class CustomerService
         var c = await RequireAsync(shopId, id, ct);
         var usage = await _customers.GetUsageAsync(shopId, id, ct);
         if (usage.Devices + usage.Orders + usage.Sales > 0)
-            throw new ConflictException($"No se puede eliminar: el cliente tiene {usage.Devices} equipo(s), {usage.Orders} orden(es) y {usage.Sales} venta(s). Podés fusionarlo con otro cliente.");
+            throw new ConflictException($"No se puede eliminar: el cliente tiene {usage.Devices} equipo(s), {usage.Orders} orden(es) y {usage.Sales} venta(s). Puede fusionarlo con otro cliente.");
         await _customers.RemoveAsync(c, ct);
         await _audit.AddAsync(shopId, EntityType, c.Id, "customer_deleted", actor, new { c.FullName }, ct);
         await _uow.SaveChangesAsync(ct);
@@ -110,7 +110,7 @@ public sealed class CustomerService
     /// <summary>Moves devices, orders, sales and feedback of <paramref name="sourceId"/> to <paramref name="targetId"/> and deletes the source.</summary>
     public async Task<CustomerResponse> MergeAsync(Guid shopId, Guid targetId, Guid sourceId, Actor actor, CancellationToken ct)
     {
-        if (targetId == sourceId) throw new DomainException("Elegí dos clientes distintos.");
+        if (targetId == sourceId) throw new DomainException("Elija dos clientes distintos.");
         var target = await RequireAsync(shopId, targetId, ct);
         var source = await RequireAsync(shopId, sourceId, ct);
 
@@ -183,7 +183,7 @@ public sealed class CustomerService
         => await _customers.GetByIdAsync(shopId, id, ct) ?? throw new NotFoundException("Cliente no encontrado.");
 
     private async Task<string> CountryCodeAsync(Guid shopId, CancellationToken ct)
-        => (await _shops.GetByIdAsync(shopId, ct))?.PhoneCountryCode ?? "54";
+        => (await _shops.GetByIdAsync(shopId, ct))?.PhoneCountryCode ?? "57";
 }
 
 /// <summary>Bulk operations used when merging duplicated customers.</summary>

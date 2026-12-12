@@ -24,7 +24,7 @@ export function DashboardPage() {
   if (summary.isLoading) return <Loading />
   if (summary.isError) return <ErrorState error={errorMessage(summary.error)} onRetry={() => summary.refetch()} />
   const s = summary.data!
-  const currency = s.reportingCurrency ?? 'ARS'
+  const currency = s.reportingCurrency ?? 'COP'
 
   return (
     <div className="space-y-6">
@@ -38,16 +38,10 @@ export function DashboardPage() {
                 + Nueva orden
               </Button>
             ) : null}
-            {can('sales') ? <Button onClick={() => navigate('/pos')}>Punto de venta</Button> : null}
           </>
         }
       />
 
-      {can('sales') && !s.cashSessionOpen ? (
-        <Alert tone="amber" title="La caja está cerrada">
-          Abrila para registrar cobros en efectivo. <Link to="/cash" className="font-medium underline">Ir a Caja</Link>
-        </Alert>
-      ) : null}
       {s.missingRates && s.missingRates.length > 0 ? (
         <Alert tone="amber" title="Faltan cotizaciones">
           No hay tipo de cambio cargado para {s.missingRates.join(', ')}; esos montos no se suman al total en {currency}.
@@ -56,7 +50,7 @@ export function DashboardPage() {
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <Stat label="Órdenes abiertas" value={s.openOrders} onClick={() => navigate('/orders?onlyOpen=true')} />
-        <Stat label="Listas para retirar" value={s.readyOrders} hint={s.readyNotPickedUp > 0 ? `${s.readyNotPickedUp} hace más de 7 días` : undefined} tone={s.readyNotPickedUp > 0 ? 'warn' : 'good'} onClick={() => navigate('/orders?status=Ready')} />
+        <Stat label="Listas para entregar" value={s.readyOrders} hint={s.readyNotPickedUp > 0 ? `${s.readyNotPickedUp} hace más de 7 días` : undefined} tone={s.readyNotPickedUp > 0 ? 'warn' : 'good'} onClick={() => navigate('/orders?status=Ready')} />
         <Stat label="Atrasadas" value={s.overdueOrders} hint="Pasaron la fecha prometida" tone={s.overdueOrders > 0 ? 'bad' : 'default'} onClick={() => navigate('/orders?onlyOverdue=true')} />
         <Stat label="Estancadas" value={s.staleOrders} hint="Sin cambios de estado hace días" tone={s.staleOrders > 0 ? 'warn' : 'default'} onClick={() => navigate('/orders/board')} />
         <Stat label="Presupuestos sin respuesta" value={s.quotesPendingDecision} tone={s.quotesPendingDecision > 0 ? 'warn' : 'default'} onClick={() => navigate('/orders?status=Diagnosing')} />
@@ -101,7 +95,7 @@ export function DashboardPage() {
             {mine.isLoading ? (
               <Loading />
             ) : (mine.data?.items.length ?? 0) === 0 ? (
-              <EmptyState title="No tenés órdenes asignadas" />
+              <EmptyState title="No tiene órdenes asignadas" />
             ) : (
               <Table>
                 <thead>

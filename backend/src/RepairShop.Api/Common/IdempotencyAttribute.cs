@@ -56,7 +56,7 @@ public sealed class IdempotentAttribute : Attribute, IAsyncActionFilter
                 context.Result = new ContentResult { StatusCode = begin.StatusCode, ContentType = "application/json", Content = begin.ResponseBody ?? "" };
                 return;
             case IdempotencyOutcome.InProgress:
-                context.Result = Problem(http, StatusCodes.Status409Conflict, "Esta operación ya se está procesando. Esperá unos segundos.");
+                context.Result = Problem(http, StatusCodes.Status409Conflict, "Esta operación ya se está procesando. Espere unos segundos.");
                 return;
             case IdempotencyOutcome.Mismatch:
                 context.Result = Problem(http, StatusCodes.Status422UnprocessableEntity, "El Idempotency-Key ya se usó con otros datos.");

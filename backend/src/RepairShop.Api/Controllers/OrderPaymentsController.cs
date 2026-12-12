@@ -39,24 +39,4 @@ public sealed class OrderPaymentsController : ControllerBase
     public async Task<ActionResult<ApiResponse<RepairOrderPaymentResponse>>> Refund(Guid orderId, Guid paymentId, [FromBody] RefundOrderPaymentRequest body, CancellationToken ct)
         => Ok(Envelope.Ok(await _payments.RefundAsync(CurrentUser.GetShopId(User), orderId, paymentId, body, CurrentUser.GetActor(User), ct)));
 
-    [HttpGet("payment-links")]
-    public async Task<ActionResult<ApiResponse<List<PaymentLinkResponse>>>> Links([FromServices] PaymentLinkService links, Guid orderId, CancellationToken ct)
-        => Ok(Envelope.Ok(await links.ListForOrderAsync(CurrentUser.GetShopId(User), orderId, ct)));
-
-    /// <summary>Creates (or reuses) a Mercado Pago link for the current balance.</summary>
-    [HttpPost("payment-links")]
-    [Authorize(Policy = Policies.Sales)]
-    public async Task<ActionResult<ApiResponse<PaymentLinkResponse>>> CreateLink([FromServices] PaymentLinkService links, Guid orderId, CancellationToken ct)
-        => Ok(Envelope.Ok(await links.CreateForOrderAsync(CurrentUser.GetShopId(User), orderId, CurrentUser.GetActor(User), ct)));
-
-    [HttpGet("invoices")]
-    public async Task<ActionResult<ApiResponse<List<FiscalInvoiceResponse>>>> Invoices([FromServices] FiscalService fiscal, Guid orderId, CancellationToken ct)
-        => Ok(Envelope.Ok(await fiscal.ListBySourceAsync(CurrentUser.GetShopId(User), FiscalService.SourceOrder, orderId, ct)));
-
-    /// <summary>Issues an electronic invoice (ARCA) for the amount paid on the order.</summary>
-    [HttpPost("invoices")]
-    [Authorize(Policy = Policies.Sales)]
-    [Idempotent]
-    public async Task<ActionResult<ApiResponse<FiscalInvoiceResponse>>> Invoice([FromServices] FiscalService fiscal, Guid orderId, [FromBody] IssueInvoiceRequest body, CancellationToken ct)
-        => Ok(Envelope.Ok(await fiscal.IssueForOrderAsync(CurrentUser.GetShopId(User), orderId, body, CurrentUser.GetActor(User), ct)));
 }

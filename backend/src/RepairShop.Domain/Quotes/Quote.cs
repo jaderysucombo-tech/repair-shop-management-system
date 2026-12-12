@@ -131,7 +131,7 @@ public sealed class Quote : IShopScoped
             throw new DomainException("Este presupuesto ya no está disponible para aprobar.");
         if (!IsOpen) throw new DomainException("El presupuesto ya fue decidido.");
         if (Status == QuoteStatus.Sent && ValidUntilUtc is not null && ValidUntilUtc < nowUtc)
-            throw new DomainException("El presupuesto está vencido. Pedí uno nuevo al local.");
+            throw new DomainException("El presupuesto está vencido. Pida uno nuevo al local.");
         EnsureHasItems();
 
         Decide(QuoteStatus.Approved, source, userId, note, ip, nowUtc);

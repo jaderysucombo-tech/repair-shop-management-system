@@ -52,7 +52,7 @@ export function SignupPage() {
   if (config.data && !config.data.signupEnabled) {
     return (
       <AuthCard title="Crear cuenta">
-        <Alert tone="amber">Por ahora el alta de talleres está cerrada. Volvé a intentar en unos días.</Alert>
+        <Alert tone="amber">Por ahora el alta de talleres está cerrada. Vuelva a intentar en unos días.</Alert>
         <p className="mt-4 text-center text-sm">
           <Link to="/login" className="text-brand-700 hover:underline">
             Ya tengo cuenta
@@ -63,12 +63,12 @@ export function SignupPage() {
   }
 
   return (
-    <AuthCard title={`Probá gratis ${trialDays} días`} subtitle="Sin tarjeta. Todos los módulos incluidos.">
+    <AuthCard title={`Pruebe gratis ${trialDays} días`} subtitle="Sin tarjeta. Todos los módulos incluidos.">
       <form onSubmit={submit} className="space-y-4" noValidate>
         <Field label="Nombre del taller" error={errors.shopName}>
           <Input value={form.shopName} onChange={(e) => set('shopName', e.target.value)} autoComplete="organization" required autoFocus />
         </Field>
-        <Field label="Tu nombre" error={errors.ownerName}>
+        <Field label="Su nombre" error={errors.ownerName}>
           <Input value={form.ownerName} onChange={(e) => set('ownerName', e.target.value)} autoComplete="name" required />
         </Field>
         <Field label="Email" error={errors.email}>
@@ -113,7 +113,7 @@ export function SignupPage() {
           Crear mi cuenta
         </Button>
         <p className="text-center text-sm text-slate-600">
-          ¿Ya tenés cuenta?{' '}
+          ¿Ya tiene cuenta?{' '}
           <Link to="/login" className="text-brand-700 hover:underline">
             Ingresar
           </Link>
@@ -136,11 +136,11 @@ export function VerifyEmailPage() {
   return (
     <AuthCard title="Confirmar email">
       {!token || result.isError ? (
-        <Alert tone="rose">{result.error ? errorMessage(result.error) : 'El link es inválido.'} Podés pedir uno nuevo desde el aviso dentro de la app.</Alert>
+        <Alert tone="rose">{result.error ? errorMessage(result.error) : 'El link es inválido.'} Puede pedir uno nuevo desde el aviso dentro de la app.</Alert>
       ) : result.isLoading ? (
         <Loading />
       ) : (
-        <Alert tone="green">¡Listo! Tu email quedó confirmado.</Alert>
+        <Alert tone="green">¡Listo! Su email quedó confirmado.</Alert>
       )}
       <p className="mt-4 text-center text-sm">
         <Link to={state.status === 'authenticated' ? '/' : '/login'} className="text-brand-700 hover:underline">

@@ -92,17 +92,17 @@ public static class DbSeeder
             3) Si tuvo golpe/humedad
             4) Si es para *hoy* o *puede esperar*
 
-            Así te digo *precio estimado* y *turno*. ✅
+            Así le digo *precio estimado* y *turno*. ✅
             """),
 
         ("order.status.received", "Equipo recibido",
             """
             Hola {{customer_first_name}} 👋
-            Recibimos tu {{device_brand}} {{device_model}}.
+            Recibimos su {{device_brand}} {{device_model}}.
             Orden: {{order_code}} ✅
 
-            En breve hacemos el diagnóstico y te pasamos el presupuesto.
-            Seguí el estado acá: {{tracking_url}}
+            En breve hacemos el diagnóstico y le pasamos el presupuesto.
+            Siga el estado acá: {{tracking_url}}
 
             — {{shop_name}}
             """),
@@ -112,9 +112,9 @@ public static class DbSeeder
             Hola {{customer_first_name}} 👋
             Para avanzar con la orden {{order_code}} confirmame:
 
-            • ¿Tenés el código/contraseña? (si aplica)
+            • ¿Tiene el código/contraseña? (si aplica)
             • ¿Está desactivado Buscar iPhone / Mi Cloud / FRP?
-            • ¿Querés *backup*? (puede demorar)
+            • ¿Quiere *backup*? (puede demorar)
 
             Así evitamos demoras. ✅
             """),
@@ -123,25 +123,25 @@ public static class DbSeeder
         ("order.diagnosis.started", "Diagnóstico en proceso",
             """
             Hola {{customer_first_name}} 👨‍🔧
-            Estamos revisando tu {{device_brand}} {{device_model}}.
+            Estamos revisando su {{device_brand}} {{device_model}}.
             Orden: {{order_code}}
 
-            Apenas tengamos el diagnóstico te pasamos el presupuesto. ✅
+            Apenas tengamos el diagnóstico le pasamos el presupuesto. ✅
             — {{shop_name}}
             """),
 
         ("order.quote.sent", "Presupuesto enviado",
             """
             Hola {{customer_first_name}} ✅
-            Presupuesto de tu {{device_brand}} {{device_model}} (Orden {{order_code}}):
+            Presupuesto de su {{device_brand}} {{device_model}} (Orden {{order_code}}):
 
             {{quote_items}}
             Total: {{quote_amount}} {{quote_currency}}
             Válido hasta: {{quote_valid_until}}
             Garantía: {{warranty_days}} días
 
-            Podés aprobarlo o rechazarlo acá: {{tracking_url}}
-            O respondé *SI* / *NO* a este mensaje.
+            Puede aprobarlo o rechazarlo acá: {{tracking_url}}
+            O responda *SI* / *NO* a este mensaje.
             """),
 
         ("order.quote.approved", "Presupuesto aprobado",
@@ -150,7 +150,7 @@ public static class DbSeeder
             Confirmado, arrancamos con la reparación.
 
             Orden: {{order_code}}
-            Te vamos avisando los avances. — {{shop_name}}
+            Le vamos avisando los avances. — {{shop_name}}
             """),
 
         ("order.quote.rejected", "Presupuesto rechazado / devolución",
@@ -159,7 +159,7 @@ public static class DbSeeder
             Ok, no avanzamos con la reparación.
 
             Orden: {{order_code}}
-            Podés retirar el equipo en {{pickup_address}} ({{pickup_hours}}).
+            Puede retirar el equipo en {{pickup_address}} ({{pickup_hours}}).
 
             — {{shop_name}}
             """),
@@ -168,17 +168,17 @@ public static class DbSeeder
         ("order.status.inprogress", "En reparación",
             """
             Hola {{customer_first_name}} 👨‍🔧
-            Tu {{device_brand}} {{device_model}} está en reparación.
+            Su {{device_brand}} {{device_model}} está en reparación.
             Orden: {{order_code}}
 
-            Cualquier novedad te avisamos por acá. — {{shop_name}}
+            Cualquier novedad le avisamos por acá. — {{shop_name}}
             """),
 
         ("order.status.waiting_parts", "Esperando repuesto",
             """
             Hola {{customer_first_name}} 🧩
-            Tu reparación (Orden {{order_code}}) está *en espera de repuesto*.
-            Apenas ingrese lo instalamos y te avisamos.
+            Su reparación (Orden {{order_code}}) está *en espera de repuesto*.
+            Apenas ingrese lo instalamos y le avisamos.
 
             — {{shop_name}}
             """),
@@ -186,17 +186,17 @@ public static class DbSeeder
         ("order.status.testing", "En pruebas",
             """
             Hola {{customer_first_name}} ✅
-            Tu {{device_brand}} {{device_model}} ya fue reparado y está en *pruebas*.
+            Su {{device_brand}} {{device_model}} ya fue reparado y está en *pruebas*.
             Orden: {{order_code}}
 
-            Si todo está ok, queda listo para retirar. — {{shop_name}}
+            Si todo está ok, queda listo para entregar. — {{shop_name}}
             """),
 
         // ===== LISTO / PAGO / RETIRO =====
-        ("order.status.ready", "Listo para retirar",
+        ("order.status.ready", "Listo para entregar",
             """
             Hola {{customer_first_name}} ✅
-            Tu {{device_brand}} {{device_model}} ya está *listo*.
+            Su {{device_brand}} {{device_model}} ya está *listo*.
             Orden: {{order_code}}
 
             Total: {{order_total}}
@@ -212,7 +212,7 @@ public static class DbSeeder
         ("order.reminder.ready_pickup", "Recordatorio de retiro",
             """
             Hola {{customer_first_name}} 👋
-            Te recordamos que tu {{device_brand}} {{device_model}} (Orden {{order_code}}) está listo para retirar.
+            Le recordamos que su {{device_brand}} {{device_model}} (Orden {{order_code}}) está listo para entregar.
 
             Saldo: {{balance_due}}
             Retiro en: {{pickup_address}} ({{pickup_hours}})
@@ -223,21 +223,21 @@ public static class DbSeeder
         ("order.payment.request", "Recordatorio de pago",
             """
             Hola {{customer_first_name}} 💳
-            Te pasamos el saldo de la orden {{order_code}}:
+            Le pasamos el saldo de la orden {{order_code}}:
 
             Saldo: {{balance_due}}
-            Podés pagarlo online acá: {{tracking_url}}
+            Puede pagarlo online acá: {{tracking_url}}
 
-            Apenas se acredite te confirmamos. — {{shop_name}}
+            Apenas se acredite le confirmamos. — {{shop_name}}
             """),
 
         ("order.status.delivered", "Equipo entregado",
             """
             Gracias {{customer_first_name}} 🙌
-            Entregamos tu {{device_brand}} {{device_model}} (Orden {{order_code}}).
+            Entregamos su {{device_brand}} {{device_model}} (Orden {{order_code}}).
 
             Garantía: {{warranty_days}} días (hasta {{warranty_expires_at}}).
-            Cualquier cosa escribinos por acá.
+            Cualquier cosa escríbanos por acá.
 
             — {{shop_name}}
             """),
@@ -248,7 +248,7 @@ public static class DbSeeder
             La orden {{order_code}} ({{device_brand}} {{device_model}}) quedó cancelada.
             Motivo: {{cancellation_reason}}
 
-            Podés retirar el equipo en {{pickup_address}} ({{pickup_hours}}).
+            Puede retirar el equipo en {{pickup_address}} ({{pickup_hours}}).
             — {{shop_name}}
             """),
 
@@ -268,8 +268,8 @@ public static class DbSeeder
         ("order.feedback.request", "Encuesta de satisfacción",
             """
             Hola {{customer_first_name}} 🙌
-            ¿Cómo te fue con la reparación de tu {{device_brand}} {{device_model}}?
-            Contanos en 10 segundos: {{feedback_url}}
+            ¿Cómo le fue con la reparación de su {{device_brand}} {{device_model}}?
+            Cuéntenos en 10 segundos: {{feedback_url}}
 
             ¡Gracias por elegirnos! — {{shop_name}}
             """),
@@ -278,10 +278,10 @@ public static class DbSeeder
         ("followup.no_response_24h", "Seguimiento 24hs sin respuesta",
             """
             Hola {{customer_first_name}} 👋
-            Te escribimos por la orden {{order_code}}.
-            ¿Confirmás si avanzamos con el presupuesto? {{tracking_url}}
+            Le escribimos por la orden {{order_code}}.
+            ¿Confirma si avanzamos con el presupuesto? {{tracking_url}}
 
-            Si no respondés en 48hs dejamos la orden en pausa. — {{shop_name}}
+            Si no responde en 48hs dejamos la orden en pausa. — {{shop_name}}
             """),
     };
 

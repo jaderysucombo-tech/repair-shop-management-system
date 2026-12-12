@@ -12,7 +12,7 @@ public static class OrderLabels
         RepairOrderStatus.WaitingParts => "Esperando repuesto",
         RepairOrderStatus.InProgress => "En reparación",
         RepairOrderStatus.Testing => "En pruebas",
-        RepairOrderStatus.Ready => "Listo para retirar",
+        RepairOrderStatus.Ready => "Listo para entregar",
         RepairOrderStatus.Delivered => "Entregado",
         RepairOrderStatus.Cancelled => "Cancelado",
         _ => s.ToString()

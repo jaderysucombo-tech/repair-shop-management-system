@@ -2,12 +2,12 @@ import { useRef, useState } from 'react'
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { toast } from 'sonner'
-import { customersApi, devicesApi, exportPaths, inventoryApi } from '../../api/endpoints'
+import { customersApi, devicesApi, exportPaths } from '../../api/endpoints'
 import { errorMessage } from '../../api/http'
 import type { Customer, Device, ImportResult } from '../../api/types'
 import { useSession } from '../../auth/session'
 import { CustomerSearch, StatusBadge } from '../../components/domain'
-import { Alert, Badge, Button, Card, Checkbox, ConfirmDialog, EmptyState, ErrorState, KeyValue, Loading, Modal, PageHeader, Pagination, SearchInput, Stat, Table, Td, Th } from '../../components/ui'
+import { Alert, Badge, Button, Card, ConfirmDialog, EmptyState, ErrorState, KeyValue, Loading, Modal, PageHeader, Pagination, SearchInput, Stat, Table, Td, Th } from '../../components/ui'
 import { amounts, date, dateTime, money, number, relative } from '../../lib/format'
 import { downloadFile } from '../../lib/files'
 import { useDebounced } from '../../lib/hooks'
@@ -36,7 +36,7 @@ export function CustomersPage() {
     <div>
       <PageHeader
         title="Clientes"
-        subtitle="Buscá por nombre, teléfono en cualquier formato, email, documento o etiqueta."
+        subtitle="Busque por nombre, teléfono en cualquier formato, email, documento o etiqueta."
         actions={
           <>
             {can('admin') ? (
@@ -136,11 +136,10 @@ export function CustomersPage() {
   )
 }
 
-export function ImportDialog({ kind, onClose }: { kind: 'customers' | 'inventory'; onClose: () => void }) {
+export function ImportDialog({ kind, onClose }: { kind: 'customers'; onClose: () => void }) {
   const queryClient = useQueryClient()
   const inputRef = useRef<HTMLInputElement | null>(null)
   const [file, setFile] = useState<File | null>(null)
-  const [updateExisting, setUpdateExisting] = useState(false)
   const [result, setResult] = useState<ImportResult | null>(null)
   const [busy, setBusy] = useState(false)
 
@@ -148,7 +147,7 @@ export function ImportDialog({ kind, onClose }: { kind: 'customers' | 'inventory
     if (!file) return
     setBusy(true)
     try {
-      const r = kind === 'customers' ? await customersApi.import(file, dryRun) : await inventoryApi.import(file, dryRun, updateExisting)
+      const r = await customersApi.import(file, dryRun)
       setResult(r)
       if (!dryRun) {
         toast.success(`Importación lista: ${r.created} nuevos, ${r.updated} actualizados`)
@@ -171,8 +170,8 @@ export function ImportDialog({ kind, onClose }: { kind: 'customers' | 'inventory
       open
       size="lg"
       onClose={onClose}
-      title={kind === 'customers' ? 'Importar clientes' : 'Importar inventario'}
-      description="Subí un Excel (.xlsx) o CSV. Primero se valida sin guardar nada."
+      title="Importar clientes"
+      description="Suba un Excel (.xlsx) o CSV. Primero se valida sin guardar nada."
       footer={
         <>
           <Button onClick={onClose}>Cerrar</Button>
@@ -199,7 +198,6 @@ export function ImportDialog({ kind, onClose }: { kind: 'customers' | 'inventory
           }}
           className="block w-full text-sm"
         />
-        {kind === 'inventory' ? <Checkbox label="Actualizar los ítems que ya existen (por SKU)" checked={updateExisting} onChange={(e) => setUpdateExisting(e.target.checked)} /> : null}
         {result ? (
           <div className="space-y-2">
             <Alert tone={result.errors.length ? 'amber' : 'green'} title={result.dryRun ? 'Resultado de la validación' : 'Importación terminada'}>
@@ -352,7 +350,7 @@ export function CustomerDetailPage() {
                       {d.brand} {d.model}
                     </strong>
                     {d.label ? <span className="ml-2 text-slate-500">{d.label}</span> : null}
-                    {d.imei ? <span className="ml-2 text-xs text-slate-400">IMEI {d.imei}</span> : null}
+                    {d.serialNumber ? <span className="ml-2 text-xs text-slate-400">Serie {d.serialNumber}</span> : null}
                   </span>
                   {can('orders.manage') ? (
                     <Button size="sm" variant="ghost" onClick={() => setDevice(d)}>
@@ -457,7 +455,7 @@ export function CustomerDetailPage() {
       <ConfirmDialog
         open={deleting}
         title="Eliminar cliente"
-        message="Solo se pueden eliminar clientes sin órdenes ni ventas. Para unificar registros duplicados usá “Fusionar”."
+        message="Solo se pueden eliminar clientes sin órdenes ni ventas. Para unificar registros duplicados use “Fusionar”."
         danger
         confirmLabel="Eliminar"
         loading={remove.isPending}

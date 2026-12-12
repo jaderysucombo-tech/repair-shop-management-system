@@ -46,7 +46,7 @@ public sealed class MercadoPagoClient : IMercadoPagoClient
         using var res = await client.SendAsync(req, ct);
         var body = await res.Content.ReadAsStringAsync(ct);
         if (!res.IsSuccessStatusCode)
-            throw new DomainException($"Mercado Pago rechazó la creación del link ({(int)res.StatusCode}). Revisá el access token.");
+            throw new DomainException($"Mercado Pago rechazó la creación del link ({(int)res.StatusCode}). Revise el access token.");
 
         using var doc = JsonDocument.Parse(body);
         var root = doc.RootElement;

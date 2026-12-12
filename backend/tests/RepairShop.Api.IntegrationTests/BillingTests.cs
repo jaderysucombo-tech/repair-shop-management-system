@@ -114,7 +114,6 @@ public sealed class BillingTests
         problem.Str("code").Should().Be("plan_upgrade_required");
         problem.Str("module").Should().Be("reports");
 
-        (await owner.Get("/suppliers")).StatusCode.Should().Be(HttpStatusCode.PaymentRequired);
         (await owner.Post("/settings/branches", new { name = "Sucursal 2", copyTemplates = true })).StatusCode.Should().Be(HttpStatusCode.PaymentRequired);
         (await owner.Get("/orders")).StatusCode.Should().Be(HttpStatusCode.OK, "core features are in every plan");
     }

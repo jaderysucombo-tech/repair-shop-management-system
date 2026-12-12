@@ -23,14 +23,14 @@ public static class PhoneNumber
     /// Includes Argentina's mobile rules: country code 54 + '9' + area code + number,
     /// dropping the trunk '0' and the legacy '15' mobile prefix when detectable.
     /// </summary>
-    public static string ToWhatsAppDigits(string? phone, string defaultCountryCode = "54")
+    public static string ToWhatsAppDigits(string? phone, string defaultCountryCode = "57")
     {
         var raw = (phone ?? "").Trim();
         var digits = Digits(raw);
         if (digits.Length == 0) return "";
 
         var cc = Digits(defaultCountryCode);
-        if (cc.Length == 0) cc = "54";
+        if (cc.Length == 0) cc = "57";
 
         if (raw.StartsWith("+") || digits.StartsWith("00"))
         {

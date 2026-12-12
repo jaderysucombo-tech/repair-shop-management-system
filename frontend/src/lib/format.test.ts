@@ -25,8 +25,9 @@ describe('parseAmount', () => {
 })
 
 describe('money', () => {
-  it('formats pesos the Argentine way', () => {
-    expect(money(1234.5)).toMatch(/1\.234,50/)
+  it('formats Colombian pesos', () => {
+    expect(money(1234567)).toMatch(/1\.234\.567/)
+    expect(money(1234.5)).toMatch(/1\.234,5/)
     expect(money(1234.5)).toContain('$')
   })
 
@@ -46,8 +47,8 @@ describe('other formatters', () => {
   })
 
   it('joins amounts in several currencies', () => {
-    expect(amounts([{ currency: 'ARS', amount: 100 }, { currency: 'USD', amount: 5 }])).toContain(' + ')
-    expect(amounts([])).toMatch(/0,00/)
+    expect(amounts([{ currency: 'COP', amount: 100 }, { currency: 'USD', amount: 5 }])).toContain(' + ')
+    expect(amounts([])).toMatch(/\$\s?0/)
   })
 
   it('formats percentages', () => {

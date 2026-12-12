@@ -6,7 +6,7 @@ export const ORDER_STATUS: Record<OrderStatus, { label: string; tone: Tone }> = 
   WaitingParts: { label: 'Esperando repuesto', tone: 'amber' },
   InProgress: { label: 'En reparación', tone: 'blue' },
   Testing: { label: 'En pruebas', tone: 'violet' },
-  Ready: { label: 'Listo para retirar', tone: 'emerald' },
+  Ready: { label: 'Listo para entregar', tone: 'emerald' },
   Delivered: { label: 'Entregado', tone: 'green' },
   Cancelled: { label: 'Cancelado', tone: 'rose' },
 }
@@ -53,10 +53,14 @@ export const OUTBOX_STATUS: Record<OutboxStatus, { label: string; tone: Tone }> 
 
 export const DOCUMENT_TYPE: Record<DocumentType, string> = {
   None: 'Sin documento',
+  CedulaCiudadania: 'Cédula de ciudadanía',
+  Nit: 'NIT',
+  CedulaExtranjeria: 'Cédula de extranjería',
+  Passport: 'Pasaporte',
+  // Argentina (legacy data)
   Dni: 'DNI',
   Cuit: 'CUIT',
   Cuil: 'CUIL',
-  Passport: 'Pasaporte',
 }
 
 export const TAX_CONDITION: Record<TaxCondition, string> = {

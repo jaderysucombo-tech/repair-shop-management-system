@@ -203,7 +203,7 @@ public sealed class QuoteService
 
             var available = item.QuantityOnHand - reserved.GetValueOrDefault(itemId);
             if (available < qty)
-                warnings.Add($"Stock insuficiente de \"{item.Name}\": disponibles {Math.Max(0, available)}, necesarios {qty}. Pasá la orden a \"Esperando repuesto\" y generá la compra.");
+                warnings.Add($"Stock insuficiente de \"{item.Name}\": disponibles {Math.Max(0, available)}, necesarios {qty}. Pase la orden a \"Esperando repuesto\" y genere la compra.");
         }
 
         return warnings;

@@ -18,13 +18,6 @@ const NewOrderPage = page(() => import('./features/orders/NewOrderPage'), 'NewOr
 const OrderDetailPage = page(() => import('./features/orders/OrderDetailPage'), 'OrderDetailPage')
 const CustomersPage = page(() => import('./features/customers/CustomersPage'), 'CustomersPage')
 const CustomerDetailPage = page(() => import('./features/customers/CustomersPage'), 'CustomerDetailPage')
-const PosPage = page(() => import('./features/pos/PosPage'), 'PosPage')
-const SalesPage = page(() => import('./features/sales/SalesPage'), 'SalesPage')
-const InvoicesPage = page(() => import('./features/sales/InvoicesPage'), 'InvoicesPage')
-const CashPage = page(() => import('./features/cash/CashPage'), 'CashPage')
-const InventoryPage = page(() => import('./features/inventory/InventoryPage'), 'InventoryPage')
-const PurchasesPage = page(() => import('./features/inventory/PurchasesPage'), 'PurchasesPage')
-const TransfersPage = page(() => import('./features/inventory/TransfersPage'), 'TransfersPage')
 const ReportsPage = page(() => import('./features/reports/ReportsPage'), 'ReportsPage')
 const MessagesPage = page(() => import('./features/messages/MessagesPage'), 'MessagesPage')
 const SettingsPage = page(() => import('./features/settings/SettingsPage'), 'SettingsPage')
@@ -70,13 +63,6 @@ export default function App() {
           <Route path="orders/:id" element={<OrderDetailPage />} />
           <Route path="customers" element={<CustomersPage />} />
           <Route path="customers/:id" element={<CustomerDetailPage />} />
-          <Route path="pos" element={<Guard permission="sales"><PosPage /></Guard>} />
-          <Route path="sales" element={<Guard permission="sales"><SalesPage /></Guard>} />
-          <Route path="cash" element={<Guard permission="sales"><CashPage /></Guard>} />
-          <Route path="invoices" element={<Guard permission="sales"><InvoicesPage /></Guard>} />
-          <Route path="inventory" element={<InventoryPage />} />
-          <Route path="purchases" element={<Guard permission="inventory.manage"><PurchasesPage /></Guard>} />
-          <Route path="transfers" element={<Guard permission="inventory.manage"><TransfersPage /></Guard>} />
           <Route path="reports" element={<Guard permission="reports"><ReportsPage /></Guard>} />
           <Route path="messages" element={<Guard permission="orders.work"><MessagesPage /></Guard>} />
           <Route path="settings" element={<Guard permission="admin"><SettingsPage /></Guard>} />

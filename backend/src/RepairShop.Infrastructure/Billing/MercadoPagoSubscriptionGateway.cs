@@ -134,7 +134,7 @@ public sealed class MercadoPagoSubscriptionGateway : IMercadoPagoSubscriptionGat
             using var res = await _http.CreateClient(HttpClientName).SendAsync(req, ct);
             if (allowNotFound && res.StatusCode == HttpStatusCode.NotFound) return null;
             var body = await res.Content.ReadAsStringAsync(ct);
-            if (!res.IsSuccessStatusCode) throw new DomainException($"Mercado Pago no pudo {what} ({(int)res.StatusCode}). Probá de nuevo en unos minutos.");
+            if (!res.IsSuccessStatusCode) throw new DomainException($"Mercado Pago no pudo {what} ({(int)res.StatusCode}). Pruebe de nuevo en unos minutos.");
             return JsonDocument.Parse(body);
         }
     }

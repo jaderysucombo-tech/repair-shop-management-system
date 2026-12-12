@@ -103,7 +103,7 @@ public sealed class DocumentService
             shop.ReceptionTerms ?? DefaultReceptionTerms,
             await _files.ReadBytesAsync(shopId, order.ReceptionSignatureFileId, ct), order.ReceptionSignedByName,
             order.PromisedAtUtc is null ? null : Local(order.PromisedAtUtc.Value, tz), tech?.DisplayName,
-            payments.Where(p => p.Type == PaymentType.Payment).Select(p => new DocKeyValue(p.IsDeposit ? "Seña" : "Pago", $"{Format(p.Amount)} {p.Currency}")).ToList(),
+            payments.Where(p => p.Type == PaymentType.Payment).Select(p => new DocKeyValue(p.IsDeposit ? "Abono" : "Pago", $"{Format(p.Amount)} {p.Currency}")).ToList(),
             _links.Tracking(order.PublicToken));
 
         return new GeneratedDocument(_pdf.IntakeReceipt(model), $"ingreso-{order.OrderNumber:D6}.pdf");
@@ -149,7 +149,7 @@ public sealed class DocumentService
         var money = OrderMapping.Financials(order, info, shop.DefaultCurrency);
 
         var model = new PaymentReceiptModel(await DocShopAsync(shop, ct), $"R-{order.OrderNumber:D6}-{payment.CreatedAtUtc:yyMMddHHmm}", Local(payment.CreatedAtUtc, tz),
-            Party(customer), $"{(payment.Type == PaymentType.Refund ? "Devolución" : payment.IsDeposit ? "Seña" : "Pago")} de la orden {order.Code}",
+            Party(customer), $"{(payment.Type == PaymentType.Refund ? "Devolución" : payment.IsDeposit ? "Abono" : "Pago")} de la orden {order.Code}",
             MethodLabel(payment.Method), payment.Amount, payment.Currency, payment.Type == PaymentType.Refund, money.Total, money.Paid, Math.Max(0, money.BalanceDue),
             payment.Reference, DeviceName(device));
         return new GeneratedDocument(_pdf.PaymentReceipt(model), $"recibo-{order.OrderNumber:D6}.pdf");
@@ -164,7 +164,7 @@ public sealed class DocumentService
         var cashier = await _users.GetByIdAsync(sale.CreatedByUserId, ct);
 
         var footer = sale.Lines.Where(l => l.WarrantyDays is > 0).Select(l => $"Garantía {l.WarrantyDays} días: {l.Description}").ToList();
-        footer.Add("Conservá este ticket para cambios y garantías.");
+        footer.Add("Conserve este ticket para cambios y garantías.");
         var model = new SaleTicketModel(await DocShopAsync(shop, ct), sale.Code, Local(sale.CreatedAtUtc, tz), customer?.FullName,
             sale.Lines.OrderBy(l => l.Position).Select(l => new DocLine(l.Description, l.Quantity, l.UnitPrice, l.DiscountAmount, l.LineTotal)).ToList(),
             sale.Subtotal, sale.DiscountAmount, sale.Total,

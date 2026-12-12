@@ -89,7 +89,7 @@ export function CustomerForm({ initial, customerId, submitLabel = 'Guardar', onS
           <div className="grid gap-3 sm:grid-cols-3">
             <Field label="Documento">
               <Select value={v.documentType} onChange={(e) => set('documentType', e.target.value as DocumentType)}>
-                {(Object.keys(DOCUMENT_TYPE) as DocumentType[]).map((d) => (
+                {(['None', 'CedulaCiudadania', 'Nit', 'CedulaExtranjeria', 'Passport'] as DocumentType[]).map((d) => (
                   <option key={d} value={d}>
                     {DOCUMENT_TYPE[d]}
                   </option>
@@ -137,7 +137,7 @@ export function CustomerForm({ initial, customerId, submitLabel = 'Guardar', onS
   )
 }
 
-const BRANDS = ['Apple', 'Samsung', 'Motorola', 'Xiaomi', 'Huawei', 'LG', 'Nokia', 'TCL', 'Alcatel', 'OPPO', 'Realme', 'Lenovo', 'HP', 'Dell', 'Asus', 'Acer', 'Sony', 'Nintendo']
+const BRANDS = ['Oster', 'Imusa', 'Universal', 'Black+Decker', 'Samurai', 'Kalley', 'Hamilton Beach', 'Philips', 'Taurus', 'Cuisinart', 'Ninja', 'Bosch', 'DeWalt', 'Makita', 'Stanley', 'Challenger', 'Haceb']
 
 export function DeviceForm({ initial, submitLabel = 'Guardar', onSubmit, onCancel }: { initial: DeviceInput; submitLabel?: string; onSubmit: (input: DeviceInput) => Promise<void>; onCancel?: () => void }) {
   const [v, setV] = useState<DeviceInput>(initial)
@@ -146,7 +146,7 @@ export function DeviceForm({ initial, submitLabel = 'Guardar', onSubmit, onCance
   const [saving, setSaving] = useState(false)
   const set = <K extends keyof DeviceInput>(k: K, value: DeviceInput[K]) => setV((prev) => ({ ...prev, [k]: value }))
   const imeiDigits = (v.imei ?? '').replace(/\D/g, '')
-  const imeiError = imeiDigits.length > 0 && !isValidImei(imeiDigits) ? 'El IMEI no es válido (15 dígitos). Marcá *#06# en el equipo para verlo.' : undefined
+  const imeiError = imeiDigits.length > 0 && !isValidImei(imeiDigits) ? 'El IMEI no es válido (15 dígitos). Marque *#06# en el equipo para verlo.' : undefined
 
   async function submit(e: FormEvent) {
     e.preventDefault()
@@ -171,7 +171,7 @@ export function DeviceForm({ initial, submitLabel = 'Guardar', onSubmit, onCance
           <Input list="device-brands" value={v.brand} onChange={(e) => set('brand', e.target.value)} autoFocus />
         </Field>
         <Field label="Modelo" required error={errors.model}>
-          <Input value={v.model} onChange={(e) => set('model', e.target.value)} placeholder="ej: iPhone 13 Pro, Galaxy A54" />
+          <Input value={v.model} onChange={(e) => set('model', e.target.value)} placeholder="ej: Licuadora BLSTMG, Plancha GCSTBS" />
         </Field>
       </div>
       <datalist id="device-brands">
@@ -179,12 +179,9 @@ export function DeviceForm({ initial, submitLabel = 'Guardar', onSubmit, onCance
           <option key={b} value={b} />
         ))}
       </datalist>
-      <div className="grid gap-3 sm:grid-cols-3">
-        <Field label="Detalle" hint="Color, capacidad…">
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Field label="Detalle" hint="Color, tipo, potencia…">
           <Input value={v.label ?? ''} onChange={(e) => set('label', e.target.value)} />
-        </Field>
-        <Field label="IMEI" error={imeiError ?? errors.imei}>
-          <Input inputMode="numeric" value={v.imei ?? ''} onChange={(e) => set('imei', e.target.value)} />
         </Field>
         <Field label="N° de serie">
           <Input value={v.serialNumber ?? ''} onChange={(e) => set('serialNumber', e.target.value)} />

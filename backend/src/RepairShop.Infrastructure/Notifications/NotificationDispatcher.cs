@@ -60,7 +60,7 @@ public sealed class NotificationDispatcher
             var sender = _router.Resolve(item.Channel);
             if (sender is null)
             {
-                item.RegisterFailure($"No hay un proveedor configurado para {item.Channel}. Envialo manualmente desde la orden.", permanent: true, _clock.UtcNow);
+                item.RegisterFailure($"No hay un proveedor configurado para {item.Channel}. Envíelo manualmente desde la orden.", permanent: true, _clock.UtcNow);
                 continue;
             }
 

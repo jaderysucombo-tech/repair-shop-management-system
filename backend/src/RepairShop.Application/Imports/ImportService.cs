@@ -230,7 +230,7 @@ public sealed class ImportService
         IReadOnlyList<IReadOnlyDictionary<string, string>> rows;
         try { rows = _reader.Read(content, fileName); }
         catch (DomainException) { throw; }
-        catch (Exception) { throw new DomainException("No se pudo leer el archivo. Usá un .xlsx o .csv con encabezados en la primera fila."); }
+        catch (Exception) { throw new DomainException("No se pudo leer el archivo. Use un .xlsx o .csv con encabezados en la primera fila."); }
 
         if (rows.Count == 0) throw new DomainException("El archivo no tiene filas.");
         if (rows.Count > MaxRows) throw new DomainException($"El archivo supera el máximo de {MaxRows} filas.");

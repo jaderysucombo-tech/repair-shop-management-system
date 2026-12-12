@@ -18,7 +18,7 @@ public sealed class IntegrationFactAttribute : FactAttribute
     public IntegrationFactAttribute()
     {
         if (string.IsNullOrWhiteSpace(TestDatabase.ServerConnection))
-            Skip = "Definí REPAIRSHOP_TEST_CONNECTION para correr los tests de integración.";
+            Skip = "Defina REPAIRSHOP_TEST_CONNECTION para correr los tests de integración.";
     }
 }
 
@@ -170,22 +170,5 @@ public sealed class ApiClient
         var customer = await (await Post("/customers", new { fullName = "Cliente Test", phone, notes = (string?)null })).DataAsync();
         var device = await (await Post("/devices", new { customerId = customer.Str("id"), brand = "Samsung", model = "Galaxy A54", label = (string?)null, serialNumber = (string?)null, notes = (string?)null })).DataAsync();
         return await (await Post("/orders", new { customerId = customer.Str("id"), deviceId = device.Str("id"), issueDescription = issue, notes = (string?)null })).DataAsync();
-    }
-
-    public async Task<JsonElement> CreateItemAsync(int qty, decimal salePrice = 1000m, bool sellable = true)
-    {
-        var sku = "IT-" + Guid.NewGuid().ToString("N")[..8].ToUpperInvariant();
-        return await (await Post("/inventory", new
-        {
-            sku, name = "Ítem " + sku, initialQuantity = qty, unitCost = salePrice / 2, unitCostCurrency = "ARS",
-            isSellable = sellable, salePrice, salePriceCurrency = "ARS"
-        })).DataAsync();
-    }
-
-    public async Task EnsureCashOpenAsync()
-    {
-        var current = await (await Get("/cash/current")).DataAsync();
-        if (current.ValueKind == JsonValueKind.Null)
-            await (await Post("/cash/open", new { openingCash = 0, currency = "ARS" })).DataAsync();
     }
 }

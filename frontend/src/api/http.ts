@@ -133,8 +133,9 @@ export async function put<T>(url: string, body?: unknown): Promise<T> {
   return res.data?.data
 }
 
-export async function del(url: string): Promise<void> {
-  await http.delete(url)
+export async function del<T = void>(url: string): Promise<T> {
+  const res = await http.delete<ApiResponse<T>>(url)
+  return res.data?.data as T
 }
 
 export async function upload<T>(url: string, file: File, fields?: Record<string, string>, params?: object): Promise<T> {
@@ -173,8 +174,8 @@ export function toProblem(err: unknown): ProblemDetails {
   const e = err as AxiosError<ProblemDetails>
   const data = e?.response?.data
   if (data && typeof data === 'object' && ('title' in data || 'detail' in data || 'errors' in data)) return { ...data, status: e.response?.status }
-  if (e?.response?.status === 429) return { status: 429, title: 'Demasiadas solicitudes', detail: 'Esperá un momento y volvé a intentar.' }
-  if (e?.code === 'ERR_NETWORK') return { title: 'Sin conexión', detail: 'No se pudo conectar con el servidor. Revisá tu conexión.' }
+  if (e?.response?.status === 429) return { status: 429, title: 'Demasiadas solicitudes', detail: 'Espere un momento y vuelva a intentar.' }
+  if (e?.code === 'ERR_NETWORK') return { title: 'Sin conexión', detail: 'No se pudo conectar con el servidor. Revise su conexión.' }
   return { title: 'Error inesperado', detail: e?.message, status: e?.response?.status }
 }
 

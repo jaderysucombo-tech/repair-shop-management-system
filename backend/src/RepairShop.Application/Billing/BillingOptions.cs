@@ -39,7 +39,7 @@ public sealed class MercadoPagoBillingOptions
     /// <summary>Access token of the platform's own Mercado Pago account (not a shop's).</summary>
     public string AccessToken { get; set; } = "";
 
-    /// <summary>Secret of the webhook configured in Mercado Pago (Tus integraciones → Webhooks).</summary>
+    /// <summary>Secret of the webhook configured in Mercado Pago (Sus integraciones → Webhooks).</summary>
     public string WebhookSecret { get; set; } = "";
 
     public bool IsConfigured => !string.IsNullOrWhiteSpace(AccessToken) && !string.IsNullOrWhiteSpace(WebhookSecret);

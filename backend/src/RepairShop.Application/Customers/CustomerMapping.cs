@@ -7,7 +7,7 @@ namespace RepairShop.Application.Customers;
 
 public static class CustomerMapping
 {
-    public static CustomerResponse ToResponse(this Customer c, string phoneCountryCode = "54")
+    public static CustomerResponse ToResponse(this Customer c, string phoneCountryCode = "57")
         => new(c.Id, c.ShopId, c.FullName, c.Phone, c.Notes, c.CreatedAtUtc, c.Email, c.DocumentType, c.DocumentNumber, c.TaxCondition,
             c.Address, c.Tags, c.NotificationsOptIn, c.MarketingOptIn, c.UpdatedAtUtc, PhoneNumber.ToWhatsAppDigits(c.Phone, phoneCountryCode));
 

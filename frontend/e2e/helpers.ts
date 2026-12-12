@@ -40,17 +40,6 @@ export async function createOrderViaUi(page: Page, issue = 'No carga, el pin est
   return code
 }
 
-/** Opens the register if it is closed (payments require an open cash session). */
-export async function ensureCashOpen(page: Page) {
-  await page.goto('/cash')
-  await expect(page.getByText(/La caja está cerrada|Caja abierta · turno/).first()).toBeVisible()
-  if (await page.getByText('La caja está cerrada').isVisible()) {
-    await page.getByLabel('Efectivo inicial (cambio)').fill('5000')
-    await page.getByRole('button', { name: 'Abrir caja' }).click()
-    await expect(page.getByText(/Caja abierta · turno/)).toBeVisible()
-  }
-}
-
 /** Uses the "Pasar a" bar of the order detail. */
 export async function moveOrderTo(page: Page, statusLabel: string) {
   await page.getByRole('button', { name: statusLabel, exact: true }).click()

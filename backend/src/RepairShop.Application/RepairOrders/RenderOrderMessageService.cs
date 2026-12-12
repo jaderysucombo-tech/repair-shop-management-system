@@ -123,8 +123,8 @@ public sealed class RenderOrderMessageService
         };
 
         // Money: agreed price + extras - payments.
-        var money = info is null ? null : OrderMapping.Financials(order, info, shop?.DefaultCurrency ?? "ARS");
-        var currency = money?.Currency ?? order.QuoteCurrency ?? shop?.DefaultCurrency ?? "ARS";
+        var money = info is null ? null : OrderMapping.Financials(order, info, shop?.DefaultCurrency ?? "COP");
+        var currency = money?.Currency ?? order.QuoteCurrency ?? shop?.DefaultCurrency ?? "COP";
         dict["paid_total"] = Format(money?.Paid ?? 0m);
         dict["balance_due"] = Format(Math.Max(0, money?.BalanceDue ?? 0m));
         dict["order_total"] = Format(money?.Total ?? order.QuoteAmount ?? 0m);
@@ -196,7 +196,7 @@ public sealed class RenderOrderMessageService
     {
         var sb = new StringBuilder();
         sb.Append("Hola ").Append(tokens.GetValueOrDefault("customer_first_name", "")).Append(" 👋\n");
-        sb.Append("Tu orden ").Append(order.Code).Append(" está: ").Append(OrderLabels.Status(order.Status)).Append(".\n");
+        sb.Append("Su orden ").Append(order.Code).Append(" está: ").Append(OrderLabels.Status(order.Status)).Append(".\n");
         sb.Append("Seguimiento: ").Append(tokens.GetValueOrDefault("tracking_url", "")).Append("\n— ").Append(tokens.GetValueOrDefault("shop_name", ""));
         return sb.ToString();
     }

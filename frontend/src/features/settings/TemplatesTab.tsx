@@ -27,13 +27,13 @@ const SAMPLE: Record<string, string> = {
   device_imei: '356938035643809',
   issue_description: 'Pantalla rota, no da imagen',
   order_code: '#000123',
-  order_status_label: 'Listo para retirar',
+  order_status_label: 'Listo para entregar',
   order_total: '$ 85.000,00',
   paid_total: '$ 50.000,00',
   balance_due: '$ 35.000,00',
   promised_date: '10/10/2026',
   quote_amount: '$ 85.000,00',
-  quote_currency: 'ARS',
+  quote_currency: 'COP',
   quote_items: '• Módulo de pantalla x1: $ 70.000,00\n• Mano de obra x1: $ 15.000,00',
   quote_valid_until: '17/10/2026',
   warranty_days: '90',
@@ -83,7 +83,7 @@ export function TemplatesTab() {
         </Button>
       </div>
       <p className="text-sm text-slate-600">
-        Estos textos se usan en los avisos automáticos y en los mensajes que mandás desde cada orden. Usá variables como <code className="rounded bg-slate-100 px-1 text-xs">{'{{customer_first_name}}'}</code> para personalizarlos.
+        Estos textos se usan en los avisos automáticos y en los mensajes que envía desde cada orden. Use variables como <code className="rounded bg-slate-100 px-1 text-xs">{'{{customer_first_name}}'}</code> para personalizarlos.
       </p>
       {grouped.length === 0 ? <EmptyState title="Sin plantillas" /> : null}
       {grouped.map((g) => (
@@ -220,7 +220,7 @@ function TemplateEditor({ template, onClose, onSaved }: { template: MessageTempl
         <div className="space-y-4">
           <div>
             <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-500">Vista previa (datos de ejemplo)</p>
-            <div className="whitespace-pre-wrap rounded-2xl rounded-tl-sm bg-emerald-50 p-3 text-sm text-slate-800 shadow-inner">{render(body) || <span className="text-slate-400">Escribí el mensaje…</span>}</div>
+            <div className="whitespace-pre-wrap rounded-2xl rounded-tl-sm bg-emerald-50 p-3 text-sm text-slate-800 shadow-inner">{render(body) || <span className="text-slate-400">Escriba el mensaje…</span>}</div>
           </div>
           <div>
             <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-500">Variables (clic para insertar)</p>

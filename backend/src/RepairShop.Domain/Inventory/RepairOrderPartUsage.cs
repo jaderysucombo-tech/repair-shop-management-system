@@ -55,7 +55,7 @@ public sealed class RepairOrderPartUsage : IShopScoped
         if (CreatedByUserId == Guid.Empty) throw new DomainException("El uso de repuesto debe tener un usuario.");
         if (QuantityUsed <= 0) throw new DomainException("La cantidad usada debe ser mayor a 0.");
         if (UnitPrice is < 0) throw new DomainException("El precio no puede ser negativo.");
-        if (ChargedToCustomer && UnitPriceCurrency is null) throw new DomainException("Indicá la moneda del precio del repuesto.");
+        if (ChargedToCustomer && UnitPriceCurrency is null) throw new DomainException("Indique la moneda del precio del repuesto.");
     }
 
     public void SnapshotCost(decimal? unitCost, string? currency)

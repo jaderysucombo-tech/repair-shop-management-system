@@ -87,17 +87,17 @@ public sealed class SubscriptionService
     /// <summary>Starts paying for a plan, or switches the plan of a running paid subscription.</summary>
     public async Task<CheckoutResponse> CheckoutAsync(Guid organizationId, Guid userId, CheckoutRequest req, Actor actor, CancellationToken ct)
     {
-        if (!Plans.TryParse(req.Plan, out var planId)) throw new DomainException("Elegí un plan válido.");
+        if (!Plans.TryParse(req.Plan, out var planId)) throw new DomainException("Elija un plan válido.");
         var plan = Plans.Get(planId);
         var now = _clock.UtcNow;
         var sub = await GetSubscriptionAsync(organizationId, ct);
 
         var branches = await CountActiveBranchesAsync(organizationId, ct);
         if (branches > plan.MaxBranches)
-            throw new DomainException($"Tenés {branches} sucursales activas y el plan {plan.Name} permite {plan.MaxBranches}. Desactivá sucursales o elegí un plan mayor.");
+            throw new DomainException($"Tiene {branches} sucursales activas y el plan {plan.Name} permite {plan.MaxBranches}. Desactive sucursales o elija un plan mayor.");
 
         if (sub.Provider == BillingProvider.Manual && sub.Status == SubscriptionStatus.Active)
-            throw new DomainException("Tu plan está bonificado. Escribinos si querés cambiarlo.");
+            throw new DomainException("Su plan está bonificado. Escríbanos si quiere cambiarlo.");
 
         var currency = CurrencyFor(sub.BillingCountry);
         var price = _options.PriceFor(planId, currency) ?? throw new DomainException("Ese plan no tiene precio configurado.");
@@ -118,7 +118,7 @@ public sealed class SubscriptionService
         if (gateway is null)
         {
             if (!_options.AllowSimulated)
-                throw new DomainException("El cobro de suscripciones todavía no está habilitado. Escribinos y activamos tu plan a mano.");
+                throw new DomainException("El cobro de suscripciones todavía no está habilitado. Escríbanos y activamos su plan a mano.");
 
             // Development/tests: no provider configured, activate right away for one month.
             sub.ApplyProviderState(BillingProvider.Simulated, $"sim_{Guid.NewGuid():N}", planId, SubscriptionStatus.Active,
@@ -146,7 +146,7 @@ public sealed class SubscriptionService
     {
         var sub = await GetSubscriptionAsync(organizationId, ct);
         if (!sub.HasLiveProviderSubscription && sub.Provider != BillingProvider.Simulated)
-            throw new DomainException("No tenés una suscripción paga para cancelar.");
+            throw new DomainException("No tiene una suscripción paga para cancelar.");
         if (sub.Status == SubscriptionStatus.Canceled) throw new DomainException("La suscripción ya está cancelada.");
 
         if (sub.HasLiveProviderSubscription)
@@ -171,7 +171,7 @@ public sealed class SubscriptionService
         if (active >= plan.MaxBranches)
             throw new PaymentRequiredException(PaymentRequiredException.PlanUpgradeRequired,
                 plan.MaxBranches == 1
-                    ? $"El plan {plan.Name} incluye una sola sucursal. Pasate a un plan mayor para agregar más."
+                    ? $"El plan {plan.Name} incluye una sola sucursal. Cámbiese a un plan mayor para agregar más."
                     : $"El plan {plan.Name} permite hasta {plan.MaxBranches} sucursales activas.",
                 "branches");
     }

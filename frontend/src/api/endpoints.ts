@@ -46,10 +46,6 @@ export const settingsApi = {
   uploadLogo: (file: File) => upload<T.ShopSettings>('/settings/logo', file),
   removeLogo: () => del('/settings/logo'),
   integrations: () => get<T.IntegrationsStatus>('/settings/integrations'),
-  updateMercadoPago: (body: { enabled: boolean; accessToken?: string | null; webhookSecret?: string | null }) =>
-    put<T.IntegrationsStatus>('/settings/integrations/mercadopago', body),
-  updateFiscal: (body: { enabled: boolean; environment: T.FiscalEnvironment; pointOfSale: number; certificatePfxBase64?: string | null; certificatePassword?: string | null }) =>
-    put<T.IntegrationsStatus>('/settings/integrations/fiscal', body),
   branches: () => get<T.Branch[]>('/settings/branches'),
   createBranch: (body: { name: string; phone?: string | null; addressLine?: string | null; city?: string | null; copyTemplates: boolean; copyCatalog: boolean }) =>
     post<T.Branch>('/settings/branches', body),
@@ -117,10 +113,6 @@ export const ordersApi = {
   saveReception: (id: T.Guid, body: T.ReceptionChecklist) => put<T.ReceptionChecklist>(`/orders/${id}/checklist`, body),
   qa: (id: T.Guid) => get<T.QaChecklist | null>(`/orders/${id}/qa`),
   saveQa: (id: T.Guid, body: T.QaChecklist & { approve: boolean }) => put<T.QaChecklist>(`/orders/${id}/qa`, body),
-  parts: (id: T.Guid) => get<T.PartUsage[]>(`/orders/${id}/parts`),
-  usePart: (id: T.Guid, body: { inventoryItemId: T.Guid; quantityUsed: number; unitPrice?: number | null; unitPriceCurrency?: string | null }) =>
-    post<T.PartUsage[]>(`/orders/${id}/parts`, body, { idempotencyKey: newIdempotencyKey() }),
-  reservations: (id: T.Guid) => get<T.Reservation[]>(`/orders/${id}/reservations`),
   previewMessage: (id: T.Guid, templateKey: string) => get<T.MessagePreview>(`/orders/${id}/messages/preview`, { templateKey }),
   sendMessage: (id: T.Guid, body: { templateKey: string; channel?: T.NotificationChannel | null; customBody?: string | null }) =>
     post<T.NotificationResult>(`/orders/${id}/messages`, body),
@@ -142,84 +134,6 @@ export const ordersApi = {
     post<T.OrderPayment>(`/orders/${id}/payments`, body, { idempotencyKey }),
   refundPayment: (id: T.Guid, paymentId: T.Guid, body: { amount: number; method: T.PaymentMethod; reason: string }) =>
     post<T.OrderPayment>(`/orders/${id}/payments/${paymentId}/refund`, body, { idempotencyKey: newIdempotencyKey() }),
-  paymentLinks: (id: T.Guid) => get<T.PaymentLink[]>(`/orders/${id}/payment-links`),
-  createPaymentLink: (id: T.Guid) => post<T.PaymentLink>(`/orders/${id}/payment-links`),
-  invoices: (id: T.Guid) => get<T.FiscalInvoice[]>(`/orders/${id}/invoices`),
-  issueInvoice: (id: T.Guid, body: T.IssueInvoiceInput) => post<T.FiscalInvoice>(`/orders/${id}/invoices`, body, { idempotencyKey: newIdempotencyKey() }),
-}
-
-// ===== Inventory / purchasing =====
-export const inventoryApi = {
-  search: (params: { q?: string; includeInactive?: boolean; onlySellable?: boolean; onlyLowStock?: boolean; category?: string; brand?: string; model?: string; skip?: number; take?: number; sortBy?: string; sortDir?: string }) =>
-    getPage<T.InventoryItem>('/inventory', params),
-  get: (id: T.Guid) => get<T.InventoryItem>(`/inventory/${id}`),
-  byCode: (code: string) => get<T.InventoryItem>(`/inventory/by-code/${encodeURIComponent(code)}`),
-  create: (body: T.InventoryItemInput) => post<T.InventoryItem>('/inventory', body),
-  update: (id: T.Guid, body: T.InventoryItemInput) => put<T.InventoryItem>(`/inventory/${id}`, body),
-  adjust: (id: T.Guid, body: { type: T.AdjustmentType; deltaQuantity: number; reason?: string | null }) =>
-    post<T.InventoryItem>(`/inventory/${id}/adjustments`, body, { idempotencyKey: newIdempotencyKey() }),
-  adjustments: (id: T.Guid) => get<T.InventoryAdjustment[]>(`/inventory/${id}/adjustments`, { take: 100 }),
-  compatibility: (id: T.Guid) => get<T.Compatibility[]>(`/inventory/${id}/compatibility`),
-  addCompatibility: (id: T.Guid, brand: string, model: string) => post<T.Compatibility>(`/inventory/${id}/compatibility`, { brand, model }),
-  removeCompatibility: (id: T.Guid, compatibilityId: T.Guid) => del(`/inventory/${id}/compatibility/${compatibilityId}`),
-  import: (file: File, dryRun: boolean, updateExisting: boolean) => upload<T.ImportResult>('/inventory/import', file, undefined, { dryRun, updateExisting }),
-}
-
-export const purchasingApi = {
-  suppliers: (params: { q?: string; includeInactive?: boolean; skip?: number; take?: number }) => getPage<T.Supplier>('/suppliers', params),
-  createSupplier: (body: Omit<T.Supplier, 'id' | 'createdAtUtc'>) => post<T.Supplier>('/suppliers', body),
-  updateSupplier: (id: T.Guid, body: Omit<T.Supplier, 'id' | 'createdAtUtc'>) => put<T.Supplier>(`/suppliers/${id}`, body),
-  orders: (params: { status?: T.PurchaseOrderStatus; supplierId?: T.Guid; skip?: number; take?: number }) => getPage<T.PurchaseOrder>('/purchase-orders', params),
-  get: (id: T.Guid) => get<T.PurchaseOrder>(`/purchase-orders/${id}`),
-  create: (body: { supplierId: T.Guid; currency: string; lines: { inventoryItemId: T.Guid; quantity: number; unitCost: number }[]; notes?: string | null; expectedAtUtc?: string | null }) =>
-    post<T.PurchaseOrder>('/purchase-orders', body),
-  update: (id: T.Guid, body: { supplierId: T.Guid; currency: string; lines: { inventoryItemId: T.Guid; quantity: number; unitCost: number }[]; notes?: string | null; expectedAtUtc?: string | null }) =>
-    put<T.PurchaseOrder>(`/purchase-orders/${id}`, body),
-  markOrdered: (id: T.Guid) => post<T.PurchaseOrder>(`/purchase-orders/${id}/ordered`),
-  cancel: (id: T.Guid) => post<T.PurchaseOrder>(`/purchase-orders/${id}/cancel`),
-  receive: (id: T.Guid, lines: { lineId: T.Guid; quantity: number }[]) =>
-    post<T.PurchaseOrder>(`/purchase-orders/${id}/receive`, { lines }, { idempotencyKey: newIdempotencyKey() }),
-}
-
-export const transfersApi = {
-  list: (params: { status?: string; skip?: number; take?: number }) => getPage<T.Transfer>('/transfers', params),
-  create: (body: { toShopId: T.Guid; lines: { inventoryItemId: T.Guid; quantity: number }[]; notes?: string | null }) =>
-    post<T.Transfer>('/transfers', body, { idempotencyKey: newIdempotencyKey() }),
-  receive: (id: T.Guid) => post<T.Transfer>(`/transfers/${id}/receive`, undefined, { idempotencyKey: newIdempotencyKey() }),
-  cancel: (id: T.Guid) => post<T.Transfer>(`/transfers/${id}/cancel`),
-}
-
-// ===== Sales / cash / fiscal =====
-export const salesApi = {
-  catalog: (q?: string, take = 60) => get<T.PosCatalogItem[]>('/sales/catalog', { q, take }),
-  search: (params: { q?: string; status?: T.SaleStatus; customerId?: T.Guid; cashSessionId?: T.Guid; dateFrom?: string; dateTo?: string; skip?: number; take?: number }) =>
-    getPage<T.Sale>('/sales', params),
-  get: (id: T.Guid) => get<T.Sale>(`/sales/${id}`),
-  create: (body: T.CreateSaleInput, idempotencyKey: string) => post<T.Sale>('/sales', body, { idempotencyKey }),
-  refund: (id: T.Guid, body: { lines: { saleLineId: T.Guid; quantity: number }[]; method: T.PaymentMethod; restock: boolean; reason?: string | null }) =>
-    post<T.Sale>(`/sales/${id}/refund`, body, { idempotencyKey: newIdempotencyKey() }),
-  void: (id: T.Guid, reason: string, method: T.PaymentMethod) => post<T.Sale>(`/sales/${id}/void`, { reason, method }),
-  invoices: (id: T.Guid) => get<T.FiscalInvoice[]>(`/sales/${id}/invoices`),
-  issueInvoice: (id: T.Guid, body: T.IssueInvoiceInput) => post<T.FiscalInvoice>(`/sales/${id}/invoices`, body, { idempotencyKey: newIdempotencyKey() }),
-}
-
-export const cashApi = {
-  current: () => get<T.CashSession | null>('/cash/current'),
-  sessions: (skip = 0, take = 30) => getPage<T.CashSession>('/cash/sessions', { skip, take }),
-  session: (id: T.Guid) => get<T.CashSession>(`/cash/sessions/${id}`),
-  open: (openingCash: number, currency?: string, notes?: string) => post<T.CashSession>('/cash/open', { openingCash, currency, notes }, { idempotencyKey: newIdempotencyKey() }),
-  close: (body: { countedCash: number; declared?: { method: T.PaymentMethod; currency: string; amount: number }[]; notes?: string | null }) =>
-    post<T.CashSession>('/cash/close', body, { idempotencyKey: newIdempotencyKey() }),
-  movement: (body: { type: T.CashMovementType; amount: number; method?: T.PaymentMethod; currency?: string | null; description: string; category?: string | null }) =>
-    post<T.CashMovement>('/cash/movements', body, { idempotencyKey: newIdempotencyKey() }),
-}
-
-export const fiscalApi = {
-  invoices: (params: { dateFrom?: string; dateTo?: string; skip?: number; take?: number }) => getPage<T.FiscalInvoice>('/invoices', params),
-  creditNote: (id: T.Guid) => post<T.FiscalInvoice>(`/invoices/${id}/credit-note`, undefined, { idempotencyKey: newIdempotencyKey() }),
-  rates: (take = 30) => get<T.ExchangeRate[]>('/exchange-rates', { take }),
-  setRate: (body: { date: string; rate: number; baseCurrency?: string; quoteCurrency?: string; source?: string }) => put<T.ExchangeRate>('/exchange-rates', body),
-  refreshRates: () => post<number>('/exchange-rates/refresh'),
 }
 
 // ===== Dashboard / reports / admin =====
@@ -239,7 +153,6 @@ export const reportsApi = {
   technicians: (r: ReportRange) => get<T.TechniciansReport>('/reports/technicians', r),
   warranty: (r: ReportRange) => get<T.WarrantyReport>('/reports/warranty', r),
   feedback: (r: ReportRange) => get<T.FeedbackReport>('/reports/feedback', r),
-  inventory: () => get<T.InventoryReport>('/reports/inventory'),
 }
 
 export const auditApi = {
@@ -271,6 +184,21 @@ export const portalApi = {
 // ===== Exports (binary) =====
 export const exportPaths = {
   customers: '/customers/export',
-  inventory: '/inventory/export',
   report: (name: string) => `/reports/${name}/export`,
 }
+
+// ===== Effi ERP =====
+export const effiApi = {
+  settings: () => get<T.EffiSettings>('/effi/settings'),
+  updateSettings: (body: T.UpdateEffiSettings) => put<T.EffiSettings>('/effi/settings', body),
+  articles: (q: string) => get<T.EffiArticle[]>('/effi/articles', { q }),
+  customers: (q: string) => get<T.EffiCustomer[]>('/effi/customers', { q }),
+  linkCustomer: (customerId: T.Guid, effiClientCode: number | null) => put<number | null>(`/effi/customers/${customerId}/link`, { effiClientCode }),
+  order: (orderId: T.Guid) => get<T.OrderEffi>(`/effi/orders/${orderId}`),
+  addLine: (orderId: T.Guid, body: { effiArticleId: number; quantity: number; unitPrice?: number | null; isLabor?: boolean }) =>
+    post<T.OrderEffi>(`/effi/orders/${orderId}/lines`, body, { idempotencyKey: newIdempotencyKey() }),
+  updateLine: (orderId: T.Guid, lineId: T.Guid, body: { quantity: number; unitPrice: number }) => put<T.OrderEffi>(`/effi/orders/${orderId}/lines/${lineId}`, body),
+  removeLine: (orderId: T.Guid, lineId: T.Guid) => del<T.OrderEffi>(`/effi/orders/${orderId}/lines/${lineId}`),
+  createRemission: (orderId: T.Guid) => post<T.OrderEffi>(`/effi/orders/${orderId}/remission`),
+}
+

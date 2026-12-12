@@ -93,7 +93,7 @@ public sealed class PurchaseOrder : IShopScoped
             received.Add((line, qty));
         }
 
-        if (received.Count == 0) throw new DomainException("Indicá al menos una cantidad recibida.");
+        if (received.Count == 0) throw new DomainException("Indique al menos una cantidad recibida.");
 
         Status = _lines.All(l => l.ReceivedQuantity >= l.Quantity) ? PurchaseOrderStatus.Received : PurchaseOrderStatus.PartiallyReceived;
         if (Status == PurchaseOrderStatus.Received) ReceivedAtUtc = nowUtc;

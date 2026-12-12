@@ -78,8 +78,8 @@ public sealed class SalesService
 
     public async Task<SaleResponse> CreateAsync(Guid shopId, CreateSaleRequest req, Actor actor, CancellationToken ct)
     {
-        if (req.Lines is null || req.Lines.Count == 0) throw new DomainException("Agregá al menos un producto.");
-        if (req.Payments is null || req.Payments.Count == 0) throw new DomainException("Registrá al menos un pago.");
+        if (req.Lines is null || req.Lines.Count == 0) throw new DomainException("Agregue al menos un producto.");
+        if (req.Payments is null || req.Payments.Count == 0) throw new DomainException("Registre al menos un pago.");
 
         var shop = await _shops.GetByIdAsync(shopId, ct) ?? throw new NotFoundException("Sucursal no encontrada.");
         if (req.CustomerId is not null && await _customers.GetByIdAsync(shopId, req.CustomerId.Value, ct) is null)
@@ -111,7 +111,7 @@ public sealed class SalesService
                 if (!item.IsActive) throw new DomainException($"\"{item.Name}\" está inactivo.");
                 var price = l.UnitPrice ?? item.SalePrice ?? throw new DomainException($"\"{item.Name}\" no tiene precio de venta.");
                 if (l.UnitPrice is null && item.SalePriceCurrency is not null && item.SalePriceCurrency != currency)
-                    throw new DomainException($"\"{item.Name}\" tiene precio en {item.SalePriceCurrency}: indicá el precio en {currency}.");
+                    throw new DomainException($"\"{item.Name}\" tiene precio en {item.SalePriceCurrency}: indique el precio en {currency}.");
 
                 var lineGross = Money.Round(price * l.Quantity);
                 lineInputs.Add(new SaleLineInput(item.Id, item.Sku, string.IsNullOrWhiteSpace(l.Description) ? item.Name : l.Description!, l.Quantity, price,

@@ -98,7 +98,7 @@ builder.Services.Configure<ApiBehaviorOptions>(options =>
         var problem = new ValidationProblemDetails(errors)
         {
             Status = StatusCodes.Status400BadRequest,
-            Title = "Revisá los datos ingresados",
+            Title = "Revise los datos ingresados",
             Detail = errors.Values.SelectMany(v => v).FirstOrDefault(),
             Type = "https://httpstatuses.com/400",
             Instance = ctx.HttpContext.Request.Path

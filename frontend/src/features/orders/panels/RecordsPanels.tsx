@@ -204,7 +204,7 @@ export function MessagesPanel({ order }: { order: RepairOrder }) {
                     if (e.target.value) preview.mutate(e.target.value)
                   }}
                 >
-                  <option value="">Elegí una plantilla…</option>
+                  <option value="">Elija una plantilla…</option>
                   {(templates.data ?? []).map((t) => (
                     <option key={t.id} value={t.key}>
                       {t.title}
@@ -223,7 +223,7 @@ export function MessagesPanel({ order }: { order: RepairOrder }) {
                 </Select>
               </Field>
             </div>
-            <Textarea rows={6} value={body} onChange={(e) => setBody(e.target.value)} aria-label="Texto del mensaje" placeholder="Elegí una plantilla o escribí el mensaje." />
+            <Textarea rows={6} value={body} onChange={(e) => setBody(e.target.value)} aria-label="Texto del mensaje" placeholder="Elija una plantilla o escriba el mensaje." />
             <div className="flex flex-wrap justify-end gap-2">
               {waLink ? (
                 <a
@@ -284,7 +284,7 @@ function reasonLabel(reason?: string | null) {
     case 'duplicate':
       return 'Ese mensaje ya se había enviado.'
     default:
-      return 'Usá el botón de WhatsApp para mandarlo a mano.'
+      return 'Use el botón de WhatsApp para mandarlo a mano.'
   }
 }
 
@@ -392,7 +392,7 @@ export function ChecklistsPanel({ order }: { order: RepairOrder }) {
           <Loading />
         ) : (
           <div className="space-y-3 text-sm">
-            <p className="text-xs text-slate-500">Probá cada función antes de marcar la orden como lista. Es obligatorio para pasar a “Listo para retirar”.</p>
+            <p className="text-xs text-slate-500">Pruebe cada función antes de marcar la orden como lista. Es obligatorio para pasar a “Listo para entregar”.</p>
             <ul className="space-y-1">
               {QA_ITEMS.map((i) => (
                 <li key={i.key} className="flex items-center justify-between gap-2">
@@ -490,7 +490,7 @@ export function SuggestionsPanel({ order }: { order: RepairOrder }) {
               </div>
             ) : null}
             {s.ai.customerMessage ? <p className="rounded-lg bg-slate-50 p-3 text-slate-700">“{s.ai.customerMessage}”</p> : null}
-            <p className="text-xs text-slate-400">Sugerencia orientativa: verificá siempre con el diagnóstico. No se envían datos del cliente al asistente.</p>
+            <p className="text-xs text-slate-400">Sugerencia orientativa: verifique siempre con el diagnóstico. No se envían datos del cliente al asistente.</p>
           </div>
         </Card>
       ) : null}
@@ -506,7 +506,7 @@ export function SuggestionsPanel({ order }: { order: RepairOrder }) {
                     {o.code} · {o.device}
                   </a>
                   <span className="text-slate-600">
-                    {o.total ? money(o.total, o.currency ?? 'ARS') : '—'} {o.hoursToReady ? `· ${Math.round(o.hoursToReady)} h` : ''}
+                    {o.total ? money(o.total, o.currency ?? 'COP') : '—'} {o.hoursToReady ? `· ${Math.round(o.hoursToReady)} h` : ''}
                   </span>
                 </div>
                 <p className="text-slate-500">{o.issueDescription}</p>
